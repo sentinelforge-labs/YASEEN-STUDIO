@@ -66,9 +66,7 @@ export default function Home() {
     </header>
 
     <section ref={heroRef} className="cinema-hero">
-      <motion.div className="cinema-hero-photo" style={reduced ? undefined : { y: heroY }} />
       <ImmersiveCameraWorld />
-      <div className="cinema-hero-overlay"/>
       <motion.div className="cinema-hero-copy" style={reduced ? undefined : { opacity: heroOpacity }}>
         <motion.span className="cinema-kicker" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8 }}>A PHOTOGRAPHY HOUSE · KARNATAKA</motion.span>
         <motion.h1 initial={reduced ? false : { opacity: 0, y: 70 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.15, delay: .12, ease: [.2, .75, .25, 1] }}>Life happens.<br/><em>We make it</em><br/>last forever.</motion.h1>
