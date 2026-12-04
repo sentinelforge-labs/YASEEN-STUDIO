@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import CinemaScrollProgress from "./components/cinema-scroll-progress";
 
 export const metadata: Metadata = {
   title: { default: "Yaseen Studio | Photography in Toranagallu, Bellary", template: "%s | Yaseen Studio" },
@@ -10,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-IN"><body>{children}</body></html>;
+  return <html lang="en-IN"><body><CinemaScrollProgress />{children}</body></html>;
 }

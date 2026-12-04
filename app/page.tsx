@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, useSpring } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
 import FilmReel from "./components/film-reel";
+import ImmersiveCameraWorld from "./components/immersive-camera-world";
 
 const wa = "https://wa.me/918105201654?text=" + encodeURIComponent("Hello Yaseen Studio! I'd like to enquire about a photoshoot.");
 const stories = [
@@ -58,13 +59,15 @@ export default function Home() {
     <div className="cinema-topline"><span>TORANAGALLU · BELLARY · INDIA</span><span>PHOTOGRAPHY / FILM / FEELING</span><span>EST. IN THE MOMENT</span></div>
     <header className="cinema-nav">
       <a className="cinema-brand" href="#top"><span className="cinema-monogram">Y.</span><span>YASEEN <i>STUDIO</i></span></a>
-      <nav className={menuOpen ? "cinema-links is-open" : "cinema-links"}>{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
+      <nav className="cinema-links">{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
       <a className="cinema-nav-cta" href={wa} target="_blank" rel="noreferrer">START A STORY <ArrowUpRight size={15}/></a>
-      <button className="cinema-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
+      <button className="cinema-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen}>{menuOpen ? <X/> : <Menu/>}</button>
+      <div className={menuOpen ? "cinema-menu-overlay is-open" : "cinema-menu-overlay"} aria-hidden={!menuOpen}><div className="cinema-menu-overlay-inner"><span className="cinema-kicker">YASEEN STUDIO · EXPLORE</span>{nav.map(([label, href], i) => <a key={label} href={href} onClick={() => setMenuOpen(false)}><span>0{i+1}</span>{label}<ArrowUpRight/></a>)}<a className="cinema-menu-talk" href={wa} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>LET’S TALK ON WHATSAPP <MessageCircle/></a><span className="cinema-menu-location">TORANAGALLU · BELLARY · KARNATAKA</span></div></div>
     </header>
 
     <section ref={heroRef} className="cinema-hero">
       <motion.div className="cinema-hero-photo" style={reduced ? undefined : { y: heroY }} />
+      <ImmersiveCameraWorld />
       <div className="cinema-hero-overlay"/>
       <motion.div className="cinema-hero-copy" style={reduced ? undefined : { opacity: heroOpacity }}>
         <motion.span className="cinema-kicker" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8 }}>A PHOTOGRAPHY HOUSE · KARNATAKA</motion.span>
