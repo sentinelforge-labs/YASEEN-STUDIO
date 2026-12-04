@@ -87,7 +87,6 @@ export default function Home() {
         <Reveal><span className="cinema-kicker dark">A MOMENT, PRESERVED</span><h2>Not just how<br/>it <em>looked.</em><br/>How it <em>felt.</em></h2></Reveal>
         <Reveal delay={.15} className="manifesto-copy"><p className="manifesto-lead">The best photographs take you back. To the light, the laughter, the heartbeat of a moment.</p><p>Yaseen Studio is a photography studio in Toranagallu, Bellary. We bring care, attention and a love for visual storytelling to every frame — from celebrations to portraits and creative shoots.</p><a className="cinema-text-link" href="/about">DISCOVER THE STUDIO <ArrowUpRight size={16}/></a></Reveal>
       </div>
-      <div className="manifesto-image-wrap"><motion.img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=2000&q=90" alt="Camera ready to capture a story" whileInView={reduced ? undefined : { scale: [1.08, 1] }} viewport={{ once: true }} transition={{ duration: 1.5 }}/><span>THE ART OF NOTICING</span></div>
     </section>
 
     <section className="cinema-stories" id="stories">
