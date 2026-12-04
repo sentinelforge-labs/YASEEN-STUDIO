@@ -5,7 +5,8 @@ A premium, responsive photography studio website for Yaseen Studio, Toranagallu,
 ## Current website
 
 - Editorial photography homepage with responsive navigation and motion-led sections.
-- Portfolio gallery using temporary Unsplash imagery. Replace these with studio-owned photographs before public launch.
+- Portfolio gallery using temporary Unsplash imagery. Replace these with studio-owned photographs whenever they are ready.
+- Homepage film reel and Films page use a clearly labelled temporary third-party wedding-footage preview. Set `NEXT_PUBLIC_STUDIO_REEL_URL` to a direct MP4 URL to replace it with the studio's own video.
 - Service enquiries and package enquiries routed to WhatsApp **+91 81052 01654**.
 - Package enquiry section that requests a quote instead of inventing prices.
 - AI Photo Studio introduction page at /ai-photo-studio; actual image processing is not enabled yet.
