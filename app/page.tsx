@@ -25,7 +25,7 @@ export default function Home() {
   const wa = "https://wa.me/918105201654?text=" + encodeURIComponent("Hello Yaseen Studio! I'd like to enquire about a photoshoot.");
   const nav = [["About", "/about"], ["Work", "#work"], ["Films", "/films"], ["Services", "/services"], ["AI Studio", "/ai-photo-studio"], ["Contact", "/contact"]];
   return (
-    <main id="top" className="motion-site">\n      <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} />\n      {!reduceMotion && <motion.div className="studio-cursor" style={{ x: smoothCursorX, y: smoothCursorY }}><span /></motion.div>}
+    <main id="top" className="motion-site">
       <div className="topline"><span>TORANAGALLU · BELLARY</span><span>EST. WITH PASSION</span><span>PHOTOGRAPHY / FILM</span></div>
       <header className="nav-wrap">
         <a className="brand" href="#"><span className="brand-mark">Y.</span><span>YASEEN <i>STUDIO</i></span></a>
