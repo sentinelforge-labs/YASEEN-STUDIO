@@ -59,7 +59,7 @@ export default function AIPhotoWorkbench() {
 
   const makeSmallImage = async (source: File) => {
     const bitmap = await createImageBitmap(source);
-    const scale = Math.min(512 / bitmap.width, 512 / bitmap.height, 1);
+    const scale = Math.min(510 / bitmap.width, 510 / bitmap.height, 1);
     const width = Math.max(1, Math.round(bitmap.width * scale));
     const height = Math.max(1, Math.round(bitmap.height * scale));
     const canvas = document.createElement("canvas");
