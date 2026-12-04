@@ -1,6 +1,5 @@
-import Link from "next/link";
 import CinemaNavigation from "../components/cinema-navigation";
-import { ArrowLeft, Sparkles, ShieldCheck, Clock3 } from "lucide-react";
+import { Sparkles, ShieldCheck, Clock3 } from "lucide-react";
 
 export const metadata = { title: "AI Photo Studio", description: "AI-powered photo enhancement from Yaseen Studio. Launch details coming soon." };
 
