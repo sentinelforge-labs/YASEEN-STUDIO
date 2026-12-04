@@ -13,8 +13,8 @@ const stories = [
   { no: "03", name: "A day held close", kind: "CELEBRATIONS", src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=90", shape: "story-wide" },
   { no: "04", name: "The beauty of becoming", kind: "PORTRAITS", src: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=90", shape: "story-tall" },
 ];
-const nav = [["Studio", "/about"], ["Stories", "#stories"], ["Films", "/films"], ["Services", "/services"], ["AI Studio", "/ai-photo-studio"]];
-const services = [["01", "Weddings & bridal", "The emotion, rituals and in-between moments of your day."], ["02", "Portraits & people", "Personal portraits with presence, character and feeling."], ["03", "Celebrations", "The atmosphere and details that make a gathering yours."], ["04", "Creative stories", "A visual direction shaped around your idea."]];
+const nav = [["Studio", "/about"], ["Stories", "/stories"], ["Films", "/films"], ["Services", "/services"], ["AI Studio", "/ai-photo-studio"]];
+const services = [["01", "Bridal photography", "Thoughtful portraits and meaningful bridal moments."], ["02", "Wedding shoots", "The ceremonies, people and details of your wedding day."], ["03", "Newborn shoots", "Gentle photography for a new beginning."]];
 
 function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   const reduced = useReducedMotion();
@@ -56,7 +56,7 @@ export default function Home() {
   const heroOpacity = useTransform(scrollYProgress, [0, .9], [1, .25]);
   const reduced = useReducedMotion();
   return <main className="cinema-site" id="top">
-    <div className="cinema-topline"><span>TORANAGALLU · BELLARY · INDIA</span><span>PHOTOGRAPHY / FILM / FEELING</span><span>EST. IN THE MOMENT</span></div>
+    <div className="cinema-topline"><span>PHOTOGRAPHY / FILM / FEELING</span><span>EST. IN THE MOMENT</span></div>
     <header className="cinema-nav">
       <a className="cinema-brand" href="#top"><span className="cinema-monogram">Y.</span><span>YASEEN <i>STUDIO</i></span></a>
       <nav className="cinema-links">{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
@@ -87,8 +87,9 @@ export default function Home() {
         <Reveal><span className="cinema-kicker dark">A MOMENT, PRESERVED</span><h2>Not just how<br/>it <em>looked.</em><br/>How it <em>felt.</em></h2></Reveal>
         <Reveal delay={.15} className="manifesto-copy"><p className="manifesto-lead">The best photographs take you back. To the light, the laughter, the heartbeat of a moment.</p><p>Yaseen Studio is a photography studio in Toranagallu, Bellary. We bring care, attention and a love for visual storytelling to every frame — from celebrations to portraits and creative shoots.</p><a className="cinema-text-link" href="/about">DISCOVER THE STUDIO <ArrowUpRight size={16}/></a></Reveal>
       </div>
-      <div className="manifesto-image-wrap"><motion.img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=2000&q=90" alt="Camera ready to capture a story" whileInView={reduced ? undefined : { scale: [1.08, 1] }} viewport={{ once: true }} transition={{ duration: 1.5 }}/><span>THE ART OF NOTICING</span></div>
     </section>
+
+    <FilmReel />
 
     <section className="cinema-stories" id="stories">
       <div className="cinema-section-meta"><span>02 — SELECTED STORIES</span><span>EVERY FRAME HAS A FEELING</span></div>
@@ -100,8 +101,6 @@ export default function Home() {
     <ScrollGallery />
 
     <section className="cinema-interlude"><div className="interlude-backdrop"/><Reveal className="interlude-copy"><span className="cinema-kicker">THE WAY WE SEE IT</span><h2>Some things<br/>are too beautiful<br/><em>to happen only once.</em></h2><p>Hold on to the feeling. Come back to the moment.</p></Reveal><span className="interlude-index">YS — 2026</span></section>
-
-    <FilmReel />
 
     <section className="cinema-services" id="services">
       <div className="cinema-section-meta"><span>03 — WHAT WE CREATE</span><span>THE RIGHT FRAME FOR YOUR STORY</span></div>
@@ -120,7 +119,19 @@ export default function Home() {
     </section>
 
     <section className="cinema-contact" id="contact"><div className="cinema-contact-bg"/><div className="cinema-contact-content"><Reveal><span className="cinema-kicker">06 — YOUR STORY STARTS HERE</span><h2>What’s your<br/><em>moment?</em></h2><p>Tell us what you’re dreaming of. We’d love to hear your story.</p><a href={wa} target="_blank" rel="noreferrer" className="cinema-contact-button"><MessageCircle size={18}/> START A WHATSAPP ENQUIRY <ArrowUpRight size={17}/></a></Reveal><div className="cinema-contact-bottom"><span>TORANAGALLU · BELLARY · KARNATAKA</span><span>+91 81052 01654</span></div></div></section>
-    <footer className="cinema-footer"><a className="cinema-brand" href="#top"><span className="cinema-monogram">Y.</span><span>YASEEN <i>STUDIO</i></span></a><span>MADE TO REMEMBER.</span><div><a href="/about">ABOUT</a><a href="/services">SERVICES</a><a href="/contact">CONTACT</a><a href="/ai-photo-studio">AI STUDIO</a></div><span>© YASEEN STUDIO · TORANAGALLU</span></footer>
+    <footer className="cinema-footer">
+      <div className="cinema-footer-main">
+        <a className="cinema-brand" href="#top"><span className="cinema-monogram">Y.</span><span>YASEEN <i>STUDIO</i></span></a>
+        <span className="cinema-footer-motto">MADE TO REMEMBER.</span>
+        <nav aria-label="Footer navigation"><a href="/about">ABOUT</a><a href="/stories">STORIES</a><a href="/films">FILMS</a><a href="/services">SERVICES</a><a href="/contact">CONTACT</a><a href="/ai-photo-studio">AI STUDIO</a></nav>
+      </div>
+      <div className="cinema-footer-details">
+        <div><span>STUDIO NAME</span><strong>Yaseen Studio</strong></div>
+        <div><span>PHONE / WHATSAPP</span><a href="tel:+918105201654">+91 81052 01654</a></div>
+        <div><span>STUDIO ADDRESS</span><strong>Toranagallu, Bellary, Karnataka, India</strong></div>
+      </div>
+      <div className="cinema-footer-bottom"><span>© YASEEN STUDIO · TORANAGALLU</span><span>PHOTOGRAPHY · FILM · FEELING</span></div>
+    </footer>
     <a className="cinema-floating-wa" href={wa} target="_blank" rel="noreferrer" aria-label="Book on WhatsApp"><MessageCircle/></a>
   </main>;
 }

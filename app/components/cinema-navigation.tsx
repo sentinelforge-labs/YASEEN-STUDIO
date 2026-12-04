@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X, MessageCircle } from "lucide-react";
 
-const links = [["Studio","/about"],["Stories","/#stories"],["Films","/films"],["Services","/services"],["AI Studio","/ai-photo-studio"],["Contact","/contact"]];
+const links = [["Studio","/about"],["Stories","/stories"],["Films","/films"],["Services","/services"],["AI Studio","/ai-photo-studio"],["Contact","/contact"]];
 export default function CinemaNavigation() {
   const [open,setOpen] = useState(false);
   return <header className="cinema-global-nav">
