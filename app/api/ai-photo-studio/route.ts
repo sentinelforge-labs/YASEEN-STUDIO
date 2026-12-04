@@ -50,8 +50,8 @@ export async function POST(request: NextRequest) {
   const isJpeg = header[0] === 0xff && header[1] === 0xd8 && header[2] === 0xff;
   const isPng = header[0] === 0x89 && header[1] === 0x50 && header[2] === 0x4e && header[3] === 0x47 &&
     header[4] === 0x0d && header[5] === 0x0a && header[6] === 0x1a && header[7] === 0x0a;
-  const isWebp = String.fromCharCode(...header.slice(0, 4)) === "RIFF" &&
-    String.fromCharCode(...header.slice(8, 12)) === "WEBP";
+  const isWebp = header[0] === 0x52 && header[1] === 0x49 && header[2] === 0x46 && header[3] === 0x46 &&
+    header[8] === 0x57 && header[9] === 0x45 && header[10] === 0x42 && header[11] === 0x50;
   if (!isJpeg && !isPng && !isWebp) {
     return NextResponse.json({ error: "That file does not appear to be a valid JPG, PNG or WebP image." }, { status: 415 });
   }
