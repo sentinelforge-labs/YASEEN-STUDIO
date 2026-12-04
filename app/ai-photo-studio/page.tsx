@@ -1,22 +1,55 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight, Image, WandSparkles, ShieldCheck } from "lucide-react";
 import CinemaNavigation from "../components/cinema-navigation";
-import { Sparkles, ShieldCheck, Clock3 } from "lucide-react";
 
-export const metadata = { title: "AI Photo Studio", description: "AI-powered photo enhancement from Yaseen Studio. Launch details coming soon." };
+export const metadata: Metadata = {
+  title: "AI Photo Studio",
+  description: "Discover the upcoming AI Photo Studio experience from Yaseen Studio in Toranagallu, Bellary.",
+};
+
+const plannedFeatures = [
+  { icon: Image, number: "01", title: "Portrait refinement", copy: "Explore considered retouching and portrait enhancements while keeping the person recognisably themselves." },
+  { icon: WandSparkles, number: "02", title: "Creative treatments", copy: "Experiment with carefully designed visual styles and cinematic finishes for selected photographs." },
+  { icon: ShieldCheck, number: "03", title: "Clear photo handling", copy: "Before uploads launch, the studio will publish how images are processed, stored and deleted." },
+];
+
+const interestLink = "https://wa.me/918105201654?text=" + encodeURIComponent("Hello Yaseen Studio! I’m interested in the upcoming AI Photo Studio. Please let me know when it is available.");
 
 export default function AIPhotoStudioPage() {
-  return <main className="min-h-screen bg-[#eae8e1] text-[#171713] px-6 py-8 md:px-12 md:py-12 cinema-ai-page">
-    <CinemaNavigation />
-    <section className="mx-auto max-w-5xl py-24 md:py-36">
-      <p className="text-[10px] tracking-[.25em] text-[#9b825b]">A NEW WAY TO CREATE</p>
-      <h1 className="mt-8 max-w-3xl font-serif text-6xl leading-[.98] tracking-tight md:text-8xl">Your photo.<br/><i className="font-normal text-[#9b825b]">A new perspective.</i></h1>
-      <p className="mt-8 max-w-xl text-sm leading-8 text-[#77746c]">We’re preparing an AI photo experience for portraits, cinematic looks and background enhancements. It will be free for customers, with clear privacy controls.</p>
-      <div className="mt-12 inline-flex items-center gap-3 border border-[#b69a65] px-5 py-4 text-[10px] font-semibold tracking-[.18em]"><Sparkles size={16}/> AI PHOTO STUDIO — COMING SOON</div>
-      <div className="mt-20 grid gap-8 border-t border-[#c9c5b9] pt-8 md:grid-cols-3">
-        <div><ShieldCheck className="text-[#9b825b]"/><h2 className="mt-4 font-serif text-2xl">Privacy first</h2><p className="mt-2 text-xs leading-6 text-[#77746c]">Uploads will be handled securely and scheduled for automatic deletion after 24 hours.</p></div>
-        <div><Sparkles className="text-[#9b825b]"/><h2 className="mt-4 font-serif text-2xl">Creative styles</h2><p className="mt-2 text-xs leading-6 text-[#77746c]">Explore cinematic portraits, professional looks and subtle background enhancements.</p></div>
-        <div><Clock3 className="text-[#9b825b]"/><h2 className="mt-4 font-serif text-2xl">Free to use</h2><p className="mt-2 text-xs leading-6 text-[#77746c]">The planned customer editing experience will be free, with sensible upload limits.</p></div>
-      </div>
-      <p className="mt-16 text-xs text-[#77746c]">For photography bookings in the meantime, <a className="underline decoration-[#b69a65] underline-offset-4" href="https://wa.me/918105201654?text=Hello%20Yaseen%20Studio%2C%20I%27d%20like%20to%20make%20a%20booking.">message Yaseen Studio on WhatsApp</a>.</p>
-    </section>
-  </main>;
+  return (
+    <main className="editorial-page cinema-subpage ai-studio-page">
+      <CinemaNavigation />
+      <section className="editorial-hero ai-studio-hero">
+        <span>YASEEN STUDIO · A NEW CREATIVE TOOL</span>
+        <h1>Your photo.<br /><em>A new perspective.</em></h1>
+        <p>An upcoming space for thoughtful AI-assisted photo treatments, portrait refinements and creative ideas — shaped around the photograph, never the other way around.</p>
+        <a href={interestLink} target="_blank" rel="noreferrer">GET LAUNCH UPDATES <ArrowUpRight size={16} /></a>
+        <div className="ai-studio-status"><span className="ai-status-dot" /> IN DEVELOPMENT <span>·</span> NOT OPEN FOR UPLOADS YET</div>
+      </section>
+      <section className="ai-studio-intro">
+        <span>01 / THE IDEA</span>
+        <div><h2>Technology with<br /><em>a human eye.</em></h2><p>AI can open up new creative possibilities. Our aim is to make those tools simple to explore, with clear choices and a careful approach to the original photograph.</p></div>
+      </section>
+      <section className="ai-studio-features">
+        {plannedFeatures.map(({ icon: Icon, number, title, copy }) => (
+          <article key={number}>
+            <div className="ai-feature-top"><span>{number}</span><Icon size={22} strokeWidth={1.3} /></div>
+            <h2>{title}</h2><p>{copy}</p>
+          </article>
+        ))}
+      </section>
+      <section className="ai-studio-notice">
+        <ShieldCheck size={23} />
+        <div><h2>Uploads are not enabled yet.</h2><p>There is no photo-processing or upload service connected to this page today. Please do not upload or send private photographs for AI editing until the official feature and its privacy details are published.</p></div>
+      </section>
+      <section className="ai-studio-cta">
+        <span>BE PART OF WHAT COMES NEXT</span>
+        <h2>Interested in<br /><em>trying it first?</em></h2>
+        <p>Message the studio and ask to hear when the AI Photo Studio is ready.</p>
+        <a href={interestLink} target="_blank" rel="noreferrer">MESSAGE YASEEN STUDIO <ArrowUpRight size={16} /></a>
+      </section>
+      <footer><Link href="/">YASEEN STUDIO</Link><Link href="/contact">CONTACT THE STUDIO ↗</Link></footer>
+    </main>
+  );
 }
