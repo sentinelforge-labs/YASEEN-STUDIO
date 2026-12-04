@@ -190,7 +190,9 @@ export default function ImmersiveCameraWorld() {
       target.x = ((event.clientX - rect.left) / rect.width - .5) * 2;
       target.y = ((event.clientY - rect.top) / rect.height - .5) * 2;
     };
+    const onPointerLeave = () => { target.x = 0; target.y = 0; };
     node.addEventListener("pointermove", onPointer);
+    node.addEventListener("pointerleave", onPointerLeave);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     const clock = new THREE.Clock();
@@ -200,8 +202,8 @@ export default function ImmersiveCameraWorld() {
       pointer.x += (target.x - pointer.x) * .035;
       pointer.y += (target.y - pointer.y) * .035;
       if (!reduced) {
-        assembly.rotation.y = pointer.x * .13 + Math.sin(t * .2) * .045;
-        assembly.rotation.x = -pointer.y * .09 + Math.cos(t * .17) * .025;
+        assembly.rotation.y = pointer.x * .48 + Math.sin(t * .2) * .025;
+        assembly.rotation.x = -pointer.y * .28 + Math.cos(t * .17) * .014;
         lensRoot.rotation.z = Math.sin(t * .18) * .012;
         orbit.rotation.z = t * .012;
         opticalParts.forEach((part, i) => {
@@ -230,6 +232,7 @@ export default function ImmersiveCameraWorld() {
       cancelAnimationFrame(frame);
       observer.disconnect();
       node.removeEventListener("pointermove", onPointer);
+      node.removeEventListener("pointerleave", onPointerLeave);
       scene.traverse((object) => {
         if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
           object.geometry.dispose();
