@@ -24,14 +24,15 @@ export default function FilmReel() {
     return smoothProgress.on("change", update);
   }, [smoothProgress, expansion, manualExpand]);
   const cardWidth = useTransform(expansion, (value) => {
-    const width = typeof window === "undefined" ? 1000 : window.innerWidth;
-    return `${Math.min(width * .76, 1040) + (width - Math.min(width * .76, 1040)) * value}px`;
+    const width = typeof window === "undefined" ? 1440 : window.innerWidth;
+    const compact = width <= 812 ? width * .88 : (width * .9 - 11 * width * .02) * (5 / 12) + 4 * width * .02;
+    return `${compact + (width - compact) * value}px`;
   });
   const cardHeight = useTransform(expansion, (value) => {
-    const height = typeof window === "undefined" ? 560 : window.innerHeight;
-    const width = typeof window === "undefined" ? 1000 : window.innerWidth;
-    const start = Math.min(width * .4275, height * .7);
-    return `${start + (height - start) * value}px`;
+    const height = typeof window === "undefined" ? 900 : window.innerHeight;
+    const width = typeof window === "undefined" ? 1440 : window.innerWidth;
+    const compact = width <= 812 ? width * .495 : ((width * .9 - 11 * width * .02) * (5 / 12) + 4 * width * .02) * .5625;
+    return `${compact + (height - compact) * value}px`;
   });
   const radius = useTransform(expansion, (value) => `${28 * (1 - value)}px`);
   const titleY = useTransform(expansion, [0, 1], ["0%", "34%"]);
@@ -62,7 +63,7 @@ export default function FilmReel() {
       <div className="film-reel-top"><span>YASEEN STUDIO / VISUAL STORIES</span><span>PHOTOGRAPHY · FILM · MEMORY</span></div>
       <RibbonWorld progress={reduced ? undefined : expansion}/>
       <motion.div className="film-reel-giant-type" style={reduced ? undefined : { y: titleY, opacity: titleOpacity }}>PLAY REEL</motion.div>
-      <motion.div className="film-reel-card" style={reduced ? undefined : { width: cardWidth, height: cardHeight, borderRadius: radius }}>
+      <motion.div className="film-reel-card" style={reduced ? undefined : { width: cardWidth, height: cardHeight, left: useTransform(expansion, (value) => `${5 * (1 - value)}vw`), transform: useTransform(expansion, (value) => value > .98 ? "translateY(-50%)" : "translateY(-50%)"), borderRadius: radius }}>
         <video ref={videoRef} className="film-reel-video" src={reelUrl} poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85" muted={muted} loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}/>
         <div className="film-reel-shade"/>
         <div className="film-reel-overlay">
