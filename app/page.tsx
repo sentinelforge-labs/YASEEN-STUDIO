@@ -3,6 +3,7 @@
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Camera, Instagram, Menu, MessageCircle, MoveUpRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import ImmersiveHero from "./components/immersive-hero";
 
 const photos = [
   { src: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1100&q=85", title: "The wedding story", type: "WEDDINGS", shape: "tall" },
@@ -54,13 +55,14 @@ export default function Home() {
       <section className="hero" ref={heroRef}>
         <motion.div className="hero-image" style={reduceMotion ? undefined : { y: heroImageY, scale: heroImageScale }} />
         <div className="hero-shade" />
+        <ImmersiveHero />
         <div className="hero-content">
-          <motion.p className="eyebrow light" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}>PHOTOGRAPHY THAT FEELS LIKE YOU</motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .12 }}>Life happens.<br/><em>We make it</em><br/>last forever.</motion.h1>
+          <motion.p className="eyebrow light" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}>TORANAGALLU · BELLARY · INDIA</motion.p>
+          <motion.h1 initial={{ opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .12 }}>Moments<br/><em>made</em> eternal.</motion.h1>
           <motion.div className="hero-bottom" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .65, duration: .8 }}>
-            <p>Thoughtful frames. Real emotion.<br/>Stories worth coming back to.</p>
+            <p>A studio for the stories<br/>you never want to forget.</p>
             <a href="#work" className="round-link" aria-label="Explore our work"><ArrowDown size={20}/></a>
-            <span className="hero-index">01 — 04<br/>THE ART OF REMEMBERING</span>
+            <span className="hero-index">01 — 04<br/>PHOTOGRAPHY · FILM · FEELING</span>
           </motion.div>
         </div>
         <div className="hero-vertical">YASEEN STUDIO · VISUAL STORYTELLING</div>
@@ -69,14 +71,14 @@ export default function Home() {
       <div className="motion-marquee" aria-hidden="true"><div className="motion-marquee-track"><span>HONEST STORIES</span><b>✳</b><span>TIMELESS FRAMES</span><b>✳</b><span>REAL EMOTION</span><b>✳</b><span>HONEST STORIES</span><b>✳</b><span>TIMELESS FRAMES</span><b>✳</b></div></div>\n      <section className="intro section-pad" id="story">
         <div className="section-kicker"><span>01 / THE STUDIO</span><span>MORE THAN A PICTURE</span></div>
         <div className="intro-grid">
-          <h2>We don’t just<br/>take pictures.<br/><em>We keep feelings.</em></h2>
+          <h2>A moment is<br/>temporary.<br/><em>A photograph isn’t.</em></h2>
           <div className="intro-copy"><p className="lead">Some moments deserve more than a memory. They deserve to be seen, felt, and lived again.</p><p>At Yaseen Studio, we bring an eye for detail and a love for honest storytelling to every frame. From once-in-a-lifetime celebrations to the everyday magic of a portrait, we make photographs that stay with you.</p><a className="text-link" href="#contact">GET TO KNOW US <MoveUpRight size={16}/></a></div>
         </div>
       </section>
 
       <section className="work section-pad" id="work">
         <div className="section-kicker"><span>02 / SELECTED STORIES</span><span>MADE TO BE REMEMBERED</span></div>
-        <div className="work-heading"><h2>A little glimpse<br/><em>of our world.</em></h2><p>Every frame has a feeling.<br/>Here are a few of ours.</p></div>
+        <div className="work-heading"><h2>The art of<br/><em>being remembered.</em></h2><p>Every frame has a feeling.<br/>Here are a few of ours.</p></div>
         <div className="photo-grid">{photos.map((photo, i) => <motion.article className={"photo-card " + photo.shape} key={photo.title} initial={reduceMotion ? false : { opacity: 0, y: 55, rotate: i % 2 ? 1.5 : -1.5 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .9, delay: i * .12, ease: [0.22, 1, 0.36, 1] }}><motion.div className="photo-frame" whileHover={reduceMotion ? undefined : { scale: 0.985 }} transition={{ duration: .45, ease: "easeOut" }}><img src={photo.src} alt={photo.title}/><span className="photo-arrow"><ArrowUpRight/></span><span className="photo-index">0{i + 1} / 04</span></motion.div><div className="photo-caption"><span>{photo.type}</span><h3>{photo.title}</h3></div></motion.article>)}</div>
         <p className="image-note">IMAGE PLACEHOLDERS · REPLACE WITH YASEEN STUDIO’S ORIGINAL PHOTOGRAPHY</p>
       </section>
