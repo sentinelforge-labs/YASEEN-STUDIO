@@ -25,7 +25,7 @@ function ScrollGallery() {
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.25 });
-  const x = useTransform(smoothProgress, [0, 1], ["0vw", "-205vw"]);
+  const x = useTransform(smoothProgress, (value) => { const travel = typeof window !== "undefined" && window.innerWidth < 560 ? 344 : typeof window !== "undefined" && window.innerWidth < 800 ? 316 : 205; return `-${value * travel}vw`; });
   const reduced = useReducedMotion();
   const frames = [
     { number: "01", title: "The promise", type: "WEDDINGS", src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=90" },
