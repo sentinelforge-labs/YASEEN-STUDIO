@@ -38,6 +38,7 @@ export default function FilmReel() {
       return;
     }
     if (video.paused) {
+      setManualExpand(true);
       try { await video.play(); } catch { setPlaying(false); }
     } else {
       video.pause();
