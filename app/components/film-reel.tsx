@@ -5,7 +5,8 @@ import { motion, useReducedMotion, useMotionValue, useScroll, useSpring, useTran
 import { ArrowUpRight, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import RibbonWorld from "./ribbon-world";
 
-const reelUrl = process.env.NEXT_PUBLIC_STUDIO_REEL_URL;
+const reelUrl = process.env.NEXT_PUBLIC_STUDIO_REEL_URL || "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+const isTemporaryReel = !process.env.NEXT_PUBLIC_STUDIO_REEL_URL;
 
 export default function FilmReel() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -38,7 +39,7 @@ export default function FilmReel() {
 
   const togglePlayback = async () => {
     const video = videoRef.current;
-    if (!video || !reelUrl) {
+    if (!video) {
       setManualExpand(true);
       return;
     }
@@ -62,23 +63,23 @@ export default function FilmReel() {
       <RibbonWorld progress={reduced ? undefined : expansion}/>
       <motion.div className="film-reel-giant-type" style={reduced ? undefined : { y: titleY, opacity: titleOpacity }}>PLAY REEL</motion.div>
       <motion.div className="film-reel-card" style={reduced ? undefined : { width: cardWidth, height: cardHeight, borderRadius: radius }}>
-        {reelUrl ? <video ref={videoRef} className="film-reel-video" src={reelUrl} poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85" muted={muted} loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}/> : <div className="film-reel-poster" role="img" aria-label="Temporary wedding photography preview image"/>}
+        <video ref={videoRef} className="film-reel-video" src={reelUrl} poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85" muted={muted} loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}/>
         <div className="film-reel-shade"/>
         <div className="film-reel-overlay">
-          <span>{reelUrl ? "YASEEN STUDIO / ORIGINAL FILM" : "YASEEN STUDIO / SHOWREEL PREVIEW"}</span>
+          <span>{isTemporaryReel ? "YASEEN STUDIO / TEMPORARY SHOWREEL" : "YASEEN STUDIO / ORIGINAL FILM"}</span>
           <h2>Some moments<br/><em>deserve to move.</em></h2>
           <p>Wedding films · Celebrations · Stories in motion</p>
           <a href="https://wa.me/918105201654?text=Hello%20Yaseen%20Studio!%20I%20would%20like%20to%20enquire%20about%20video%20and%20cinematography%20services.">ENQUIRE ABOUT FILMS <ArrowUpRight size={16}/></a>
         </div>
         <div className="film-reel-controls" aria-label="Film playback controls">
-          <button type="button" onClick={togglePlayback} aria-label={playing ? "Pause reel" : reelUrl ? "Play reel" : "Expand reel preview"}>{playing ? <Pause size={16}/> : reelUrl ? <Play size={16}/> : <Maximize2 size={16}/>}<span>{playing ? "PAUSE" : reelUrl ? "PLAY REEL" : "EXPAND PREVIEW"}</span></button>
-          {reelUrl && <button type="button" onClick={toggleMute} aria-label={muted ? "Unmute reel" : "Mute reel"}>{muted ? <VolumeX size={16}/> : <Volume2 size={16}/>}<span>{muted ? "MUTED" : "SOUND ON"}</span></button>}
+          <button type="button" onClick={togglePlayback} aria-label={playing ? "Pause reel" : reelUrl ? "Play reel" : "Expand reel preview"}>{playing ? <Pause size={16}/> : reelUrl ? <Play size={16}/> : <Maximize2 size={16}/>}<span>{playing ? "PAUSE" : "PLAY REEL"}</span></button>
+          <button type="button" onClick={toggleMute aria-label={muted ? "Unmute reel" : "Mute reel"}>{muted ? <VolumeX size={16}/> : <Volume2 size={16}/>}<span>{muted ? "MUTED" : "SOUND ON"}</span></button>
           <button type="button" onClick={toggleExpand} aria-label={manualExpand ? "Return to scroll size" : "Expand showreel"}>{manualExpand ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}<span>{manualExpand ? "CLOSE VIEW" : "EXPAND"}</span></button>
         </div>
-        {!reelUrl && <span className="film-reel-setup-note">TEMPORARY STOCK IMAGE · ADD AN MP4 TO ENABLE VIDEO PLAYBACK</span>}
+        {isTemporaryReel && <span className="film-reel-setup-note">TEMPORARY DEMO VIDEO · REPLACE WITH YASEEN STUDIO MP4</span>}
       </motion.div>
       <div className="film-reel-scroll-cue"><span>SCROLL TO EXPAND</span><i/></div>
-      <div className="film-reel-bottom"><span>PHOTOGRAPHY IS A MOMENT.</span><span>{reelUrl ? "FILM LETS IT BREATHE." : "CUSTOM HTML5 VIDEO · MP4 READY"}</span></div>
+      <div className="film-reel-bottom"><span>PHOTOGRAPHY IS A MOMENT.</span><span>{isTemporaryReel ? "TEMPORARY FOOTAGE · REPLACE ANYTIME." : "ORIGINAL STUDIO FILM."}</span></div>
     </div>
   </section>;
 }
