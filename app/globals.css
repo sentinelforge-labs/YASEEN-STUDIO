@@ -714,3 +714,11 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
   .cinema-footer-details{grid-template-columns:1fr;gap:20px}
   .cinema-footer-bottom{flex-direction:column;gap:9px}
 }
+
+/* Hero visual: prioritize the live 3D camera and remove the legacy photo treatment. */
+.cinema-hero{background:#0b151c}
+.cinema-hero-photo,.cinema-hero-overlay{display:none!important}
+.cinema-3d-world{z-index:1;left:0;right:0;width:100%;height:100%;opacity:1;mask-image:radial-gradient(ellipse at 63% 48%,#000 28%,rgba(0,0,0,.94) 62%,transparent 100%)}
+.cinema-hero-copy{z-index:3}
+@media(max-width:800px){.cinema-3d-world{height:100%;top:0;opacity:.9;mask-image:linear-gradient(180deg,#000 0%,#000 68%,rgba(0,0,0,.45) 100%)}}
+@media(max-width:560px){.cinema-3d-world{height:100%;top:0;opacity:.88}}
