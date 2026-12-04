@@ -10,7 +10,13 @@ export async function POST(request: NextRequest) {
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
   const apiToken = process.env.CLOUDFLARE_API_TOKEN;
 
-  if (!accountId || !apiToken) {
+  // Reject oversized multipart requests before parsing when Content-Length is available.
+  const contentLength = Number(request.headers.get("content-length") || 0);
+  if (contentLength > 5 * 1024 * 1024) {
+    return NextResponse.json({ error: "Please use an image smaller than 4 MB." }, { status: 413 });
+  }
+
+  if (!accountId || !/^[a-f0-9]{32}$/i.test(accountId) || !apiToken) {
     return NextResponse.json(
       { error: "The AI Photo Studio is not connected yet. Please try again later." },
       { status: 503 },
@@ -37,6 +43,17 @@ export async function POST(request: NextRequest) {
 
   if (photo.size === 0 || photo.size > MAX_UPLOAD_BYTES) {
     return NextResponse.json({ error: "Please use an image smaller than 4 MB." }, { status: 413 });
+  }
+
+  // Verify file signatures instead of trusting the browser-provided MIME type.
+  const header = new Uint8Array(await photo.slice(0, 12).arrayBuffer());
+  const isJpeg = header[0] === 0xff && header[1] === 0xd8 && header[2] === 0xff;
+  const isPng = header[0] === 0x89 && header[1] === 0x50 && header[2] === 0x4e && header[3] === 0x47 &&
+    header[4] === 0x0d && header[5] === 0x0a && header[6] === 0x1a && header[7] === 0x0a;
+  const isWebp = String.fromCharCode(...header.slice(0, 4)) === "RIFF" &&
+    String.fromCharCode(...header.slice(8, 12)) === "WEBP";
+  if (!isJpeg && !isPng && !isWebp) {
+    return NextResponse.json({ error: "That file does not appear to be a valid JPG, PNG or WebP image." }, { status: 415 });
   }
 
   if (typeof prompt !== "string" || prompt.trim().length < 8 || prompt.trim().length > 600) {
