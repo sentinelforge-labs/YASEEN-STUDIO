@@ -529,7 +529,7 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .film-reel-ribbon{position:absolute;z-index:1;inset:-5% -4%;pointer-events:none;opacity:.98}
 .film-reel-ribbon canvas{display:block;width:100%;height:100%}
 .film-reel-giant-type{position:absolute;z-index:2;left:50%;bottom:8%;transform:translateX(-50%);white-space:nowrap;font:500 clamp(92px,19vw,290px)/.78 'DM Sans',sans-serif;letter-spacing:-.105em;color:rgba(225,231,247,.13);pointer-events:none;user-select:none}
-.film-reel-card{position:absolute;z-index:3;left:5vw;top:50%;transform:translateY(-50%);width:calc((90vw - 22vw) * 5 / 12 + 8vw);height:auto;aspect-ratio:16/9;min-height:0;overflow:hidden;background:#29354b;box-shadow:0 30px 110px #02061180;will-change:left,width,height,border-radius}
+.film-reel-card{position:absolute;z-index:3;left:5vw;top:50%;transform:translateY(-50%);width:calc((90vw - 22vw) * 5 / 12 + 8vw);height:auto;aspect-ratio:16/9;min-height:0;overflow:hidden;background:#29354b;box-shadow:0 30px 110px #02061180;will-change:left,width,height,border-radius,transform;transform-style:preserve-3d;perspective:1200px;}
 .film-reel-video,.film-reel-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .film-reel-poster{background:url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2200&q=90') center 44%/cover no-repeat;filter:grayscale(.15) sepia(.12) hue-rotate(175deg) saturate(1.55) contrast(1.08)}
 .film-reel-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,13,28,.72),rgba(7,13,28,.25) 64%,rgba(7,13,28,.08)),linear-gradient(0deg,rgba(7,13,28,.6),transparent 64%);pointer-events:none}
@@ -593,3 +593,11 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
   .film-reel-heading{top:15%;font-size:11.4vw;letter-spacing:-.09em}
 }
 @media(prefers-reduced-motion:reduce){.film-reel-heading{transform:none}}
+
+
+/* Cursor-reactive motion for the Lusion-inspired reel preview */
+.film-reel-card{transition:box-shadow .65s cubic-bezier(.2,.7,.2,1);}
+.film-reel-card:hover{box-shadow:0 42px 130px rgba(2,6,17,.62),0 0 0 1px rgba(145,173,255,.22);}
+.film-reel-video{transition:transform 1.1s cubic-bezier(.2,.7,.2,1);}
+.film-reel-card:hover .film-reel-video{transform:scale(1.035);}
+@media(hover:none){.film-reel-card:hover{box-shadow:0 30px 110px #02061180}.film-reel-card:hover .film-reel-video{transform:none}}
