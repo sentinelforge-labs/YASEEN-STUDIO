@@ -89,6 +89,8 @@ export default function Home() {
       </div>
     </section>
 
+    <FilmReel />
+
     <section className="cinema-stories" id="stories">
       <div className="cinema-section-meta"><span>02 — SELECTED STORIES</span><span>EVERY FRAME HAS A FEELING</span></div>
       <div className="stories-heading"><Reveal><h2>Seen through<br/><em>our eyes.</em></h2></Reveal><Reveal delay={.12}><p>A collection of moments, moods and memories.<br/>A glimpse of the stories we love to tell.</p></Reveal></div>
@@ -99,8 +101,6 @@ export default function Home() {
     <ScrollGallery />
 
     <section className="cinema-interlude"><div className="interlude-backdrop"/><Reveal className="interlude-copy"><span className="cinema-kicker">THE WAY WE SEE IT</span><h2>Some things<br/>are too beautiful<br/><em>to happen only once.</em></h2><p>Hold on to the feeling. Come back to the moment.</p></Reveal><span className="interlude-index">YS — 2026</span></section>
-
-    <FilmReel />
 
     <section className="cinema-services" id="services">
       <div className="cinema-section-meta"><span>03 — WHAT WE CREATE</span><span>THE RIGHT FRAME FOR YOUR STORY</span></div>
