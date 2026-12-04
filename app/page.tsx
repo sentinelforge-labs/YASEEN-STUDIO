@@ -20,10 +20,10 @@ const services = [
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const wa = "https://wa.me/?text=" + encodeURIComponent("Hello Yaseen Studio! I'd like to enquire about a photoshoot.");
-  const nav = [["Story", "#story"], ["Work", "#work"], ["Services", "#services"], ["Contact", "#contact"]];
+  const wa = "https://wa.me/918105201654?text=" + encodeURIComponent("Hello Yaseen Studio! I'd like to enquire about a photoshoot.");
+  const nav = [["Story", "#story"], ["Work", "#work"], ["Services", "#services"], ["Packages", "#pricing"], ["AI Studio", "/ai-photo-studio"], ["Contact", "#contact"]];
   return (
-    <main>
+    <main id="top">
       <div className="topline"><span>TORANAGALLU · BELLARY</span><span>EST. WITH PASSION</span><span>PHOTOGRAPHY / FILM</span></div>
       <header className="nav-wrap">
         <a className="brand" href="#"><span className="brand-mark">Y.</span><span>YASEEN <i>STUDIO</i></span></a>
@@ -69,7 +69,19 @@ export default function Home() {
         <div className="services-layout"><h2>Let’s make<br/><em>something</em><br/>beautiful.</h2><div className="service-list">{services.map(([n, title, desc]) => <div className="service-row" key={n}><span className="service-number">{n}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight className="service-arrow"/></div>)}</div></div>
       </section>
 
-      <section className="contact" id="contact"><div className="contact-bg"/><div className="contact-content"><span className="eyebrow light">04 / YOUR STORY STARTS HERE</span><h2>Have a moment<br/>in mind? <em>Let’s frame it.</em></h2><p>Tell us what you’re dreaming of. We’d love to hear from you.</p><a href={wa} target="_blank" rel="noreferrer" className="contact-button"><MessageCircle size={18}/> CHAT WITH US ON WHATSAPP <ArrowUpRight size={17}/></a><div className="contact-meta"><span>TORANAGALLU, BELLARY</span><span>AVAILABLE FOR BOOKINGS</span></div></div></section>
+
+      <section className="pricing section-pad" id="pricing">
+        <div className="section-kicker"><span>04 / BOOK YOUR SESSION</span><span>MADE AROUND YOUR MOMENT</span></div>
+        <div className="work-heading"><h2>The right frame<br/><em>starts with a chat.</em></h2><p>Every celebration and creative brief is different. Tell us what you have in mind and we’ll help shape the right session.</p></div>
+        <div className="pricing-grid">
+          <article className="pricing-card"><span>01 / CELEBRATE</span><h3>Wedding & Events</h3><p>Thoughtful coverage for weddings, family celebrations and special days.</p><a className="text-link" href={wa} target="_blank" rel="noreferrer">ASK ABOUT EVENT COVERAGE <ArrowUpRight size={16}/></a></article>
+          <article className="pricing-card"><span>02 / BE SEEN</span><h3>Portrait Sessions</h3><p>Personal portraits, couple sessions and professional profile photography.</p><a className="text-link" href={wa} target="_blank" rel="noreferrer">ASK ABOUT PORTRAITS <ArrowUpRight size={16}/></a></article>
+          <article className="pricing-card"><span>03 / CREATE</span><h3>Creative & Custom</h3><p>Concept-led shoots and custom photography for your ideas and occasions.</p><a className="text-link" href={wa} target="_blank" rel="noreferrer">PLAN A CUSTOM SHOOT <ArrowUpRight size={16}/></a></article>
+        </div>
+        <p className="image-note">PACKAGES AND QUOTES ARE CONFIRMED DIRECTLY WITH THE STUDIO.</p>
+      </section>
+
+      <section className="contact" id="contact"><div className="contact-bg"/><div className="contact-content"><span className="eyebrow light">05 / YOUR STORY STARTS HERE</span><h2>Have a moment<br/>in mind? <em>Let’s frame it.</em></h2><p>Tell us what you’re dreaming of. We’d love to hear from you.</p><a href={wa} target="_blank" rel="noreferrer" className="contact-button"><MessageCircle size={18}/> CHAT WITH US ON WHATSAPP <ArrowUpRight size={17}/></a><div className="contact-meta"><span>TORANAGALLU, BELLARY</span><span>AVAILABLE FOR BOOKINGS</span></div></div></section>
       <footer className="footer" ><a className="brand footer-brand" href="#"><span className="brand-mark">Y.</span><span>YASEEN <i>STUDIO</i></span></a><span>MADE TO REMEMBER. MADE IN TORANAGALLU.</span><a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({top:0,behavior:"smooth"}); }}>BACK TO TOP ↑</a><span className="copyright">© {new Date().getFullYear()} YASEEN STUDIO</span></footer>
       <a className="floating-wa" href={wa} target="_blank" rel="noreferrer" aria-label="Book on WhatsApp"><MessageCircle size={21}/></a>
     </main>
