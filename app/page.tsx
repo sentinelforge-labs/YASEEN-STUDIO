@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform, useSpring } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
 import FilmReel from "./components/film-reel";
 
@@ -18,6 +18,33 @@ const services = [["01", "Weddings & bridal", "The emotion, rituals and in-betwe
 function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   const reduced = useReducedMotion();
   return <motion.div className={className} initial={reduced ? false : { opacity: 0, y: 54 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .16 }} transition={{ duration: .95, delay, ease: [0.22, 1, .36, 1] }}>{children}</motion.div>;
+}
+
+
+function ScrollGallery() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.25 });
+  const x = useTransform(smoothProgress, (value) => { const travel = typeof window !== "undefined" && window.innerWidth < 560 ? 344 : typeof window !== "undefined" && window.innerWidth < 800 ? 316 : 205; return `-${value * travel}vw`; });
+  const reduced = useReducedMotion();
+  const frames = [
+    { number: "01", title: "The promise", type: "WEDDINGS", src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=90" },
+    { number: "02", title: "The people", type: "PORTRAITS", src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1800&q=90" },
+    { number: "03", title: "The feeling", type: "CELEBRATIONS", src: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1800&q=90" },
+  ];
+  return <section ref={sectionRef} className="scroll-gallery-section" aria-label="A story in three frames">
+    <div className="scroll-gallery-sticky">
+      <div className="scroll-gallery-heading"><span>03 — A STORY IN MOTION</span><p>SCROLL TO MOVE THROUGH THE MOMENTS <i>↓</i></p></div>
+      <div className="scroll-gallery-track-window">
+        <motion.div className="scroll-gallery-track" style={reduced ? undefined : { x }}>
+          <div className="scroll-gallery-intro"><span className="cinema-kicker">A LITTLE MORE THAN A PICTURE</span><h2>Every story<br/>has its own<br/><em>rhythm.</em></h2><p>Move through the moments. Stay for the feeling.</p></div>
+          {frames.map((frame) => <article className="scroll-gallery-frame" key={frame.number}><div className="scroll-gallery-image"><img src={frame.src} alt={frame.title}/><span>{frame.number} / 03</span></div><div className="scroll-gallery-caption"><span>{frame.type}</span><h3>{frame.title}</h3></div></article>)}
+          <div className="scroll-gallery-outro"><span className="cinema-kicker">YASEEN STUDIO · TORANAGALLU</span><h2>Keep the<br/><em>feeling.</em></h2><p>Some moments deserve to stay with us.</p></div>
+        </motion.div>
+      </div>
+      <div className="scroll-gallery-progress"><span>THE STORY</span><div><motion.i style={reduced ? undefined : { scaleX: smoothProgress, transformOrigin: "left" }}/></div><span>03 / 03</span></div>
+    </div>
+  </section>;
 }
 
 export default function Home() {
@@ -66,6 +93,8 @@ export default function Home() {
       <div className="stories-grid">{stories.map((story, i) => <motion.article className={"cinema-story " + story.shape} key={story.no} initial={reduced ? false : { opacity: 0, y: 70 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: 1, delay: i * .1, ease: [.2, .7, .2, 1] }}><div className="cinema-story-image"><motion.img src={story.src} alt={story.name} whileHover={reduced ? undefined : { scale: 1.055 }} transition={{ duration: 1.1, ease: "easeOut" }}/><span className="story-number">{story.no}</span><span className="story-open"><ArrowUpRight/></span></div><div className="cinema-story-caption"><span>{story.kind}</span><h3>{story.name}</h3></div></motion.article>)}</div>
       <p className="cinema-stock-note">VISUAL PLACEHOLDERS · TEMPORARY STOCK IMAGERY, TO BE REPLACED WITH YASEEN STUDIO’S ORIGINAL WORK</p>
     </section>
+
+    <ScrollGallery />
 
     <section className="cinema-interlude"><div className="interlude-backdrop"/><Reveal className="interlude-copy"><span className="cinema-kicker">THE WAY WE SEE IT</span><h2>Some things<br/>are too beautiful<br/><em>to happen only once.</em></h2><p>Hold on to the feeling. Come back to the moment.</p></Reveal><span className="interlude-index">YS — 2026</span></section>
 
