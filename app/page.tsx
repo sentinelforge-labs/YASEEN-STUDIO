@@ -119,7 +119,7 @@ export default function Home() {
     </section>
 
     <section className="cinema-contact" id="contact"><div className="cinema-contact-bg"/><div className="cinema-contact-content"><Reveal><span className="cinema-kicker">06 — YOUR STORY STARTS HERE</span><h2>What’s your<br/><em>moment?</em></h2><p>Tell us what you’re dreaming of. We’d love to hear your story.</p><a href={wa} target="_blank" rel="noreferrer" className="cinema-contact-button"><MessageCircle size={18}/> START A WHATSAPP ENQUIRY <ArrowUpRight size={17}/></a></Reveal><div className="cinema-contact-bottom"><span>TORANAGALLU · BELLARY · KARNATAKA</span><span>+91 81052 01654</span></div></div></section>
-    <footer className="cinema-footer"><a className="cinema-brand" href="#top"><span className="cinema-monogram">Y.</span><span>YASEEN <i>STUDIO</i></span></a><span>MADE TO REMEMBER.</span><div><a href="/about">ABOUT</a><a href="/services">SERVICES</a><a href="/contact">CONTACT</a><a href="/ai-photo-studio">AI STUDIO</a></div><span>© YASEEN STUDIO · TORANAGALLU</span></footer>
+    <footer className="cinema-footer"><a className="cinema-brand" href="#top"><span className="cinema-monogram">Y.</span><span>YASEEN <i>STUDIO</i></span></a><span>MADE TO REMEMBER.</span><div><a href="/about">ABOUT</a><a href="/stories">STORIES</a><a href="/films">FILMS</a><a href="/services">SERVICES</a><a href="/contact">CONTACT</a><a href="/ai-photo-studio">AI STUDIO</a></div><span>© YASEEN STUDIO · TORANAGALLU</span></footer>
     <a className="cinema-floating-wa" href={wa} target="_blank" rel="noreferrer" aria-label="Book on WhatsApp"><MessageCircle/></a>
   </main>;
 }
