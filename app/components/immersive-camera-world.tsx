@@ -185,23 +185,31 @@ export default function ImmersiveCameraWorld() {
 
     const pointer = { x: 0, y: 0 };
     const target = { x: 0, y: 0 };
+    // Listen on the hero itself: its visual overlay sits above the canvas and
+    // would otherwise swallow pointer events before they reach this element.
+    const interactionRoot = node.closest(".cinema-hero") ?? node;
     const onPointer = (event: PointerEvent) => {
-      const rect = node.getBoundingClientRect();
-      target.x = ((event.clientX - rect.left) / rect.width - .5) * 2;
-      target.y = ((event.clientY - rect.top) / rect.height - .5) * 2;
+      const rect = interactionRoot.getBoundingClientRect();
+      target.x = THREE.MathUtils.clamp(((event.clientX - rect.left) / rect.width - .5) * 2, -1, 1);
+      target.y = THREE.MathUtils.clamp(((event.clientY - rect.top) / rect.height - .5) * 2, -1, 1);
     };
-    node.addEventListener("pointermove", onPointer);
+    const onPointerLeave = () => {
+      target.x = 0;
+      target.y = 0;
+    };
+    interactionRoot.addEventListener("pointermove", onPointer);
+    interactionRoot.addEventListener("pointerleave", onPointerLeave);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     const clock = new THREE.Clock();
     const render = () => {
       frame = requestAnimationFrame(render);
       const t = clock.getElapsedTime();
-      pointer.x += (target.x - pointer.x) * .035;
-      pointer.y += (target.y - pointer.y) * .035;
+      pointer.x += (target.x - pointer.x) * .075;
+      pointer.y += (target.y - pointer.y) * .075;
+      assembly.rotation.y = pointer.x * .34 + (!reduced ? Math.sin(t * .2) * .045 : 0);
+      assembly.rotation.x = -pointer.y * .24 + (!reduced ? Math.cos(t * .17) * .025 : 0);
       if (!reduced) {
-        assembly.rotation.y = pointer.x * .13 + Math.sin(t * .2) * .045;
-        assembly.rotation.x = -pointer.y * .09 + Math.cos(t * .17) * .025;
         lensRoot.rotation.z = Math.sin(t * .18) * .012;
         orbit.rotation.z = t * .012;
         opticalParts.forEach((part, i) => {
@@ -229,7 +237,8 @@ export default function ImmersiveCameraWorld() {
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
-      node.removeEventListener("pointermove", onPointer);
+      interactionRoot.removeEventListener("pointermove", onPointer);
+      interactionRoot.removeEventListener("pointerleave", onPointerLeave);
       scene.traverse((object) => {
         if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
           object.geometry.dispose();
