@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CinemaNavigation from "../../components/cinema-navigation";
 import { allServices } from "../catalog";
 
 type Props = { params: { slug: string } };
@@ -15,12 +16,12 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 }
 export default function ServicePage({params}: Props) {
   const service = allServices.find((item) => item.slug === params.slug);
-  if (!service) return <main className="service-detail"><h1>Service not found</h1><Link href="/services">View all services</Link></main>;
+  if (!service) return <main className="service-detail cinema-subpage"><h1>Service not found</h1><Link href="/services">View all services</Link></main>;
   const description = descriptions[service.slug] || "Tell us what you have in mind for " + service.title.toLowerCase() + ". We’ll discuss the requirements and confirm whether this service is available, along with the suitable options, timing and quote.";
   const message = encodeURIComponent("Hello Yaseen Studio! I would like to enquire about " + service.title + ". Please let me know if this service is available and share the details. My name is: ____; My phone number: ____; Preferred date: ____.");
   const wa = "https://wa.me/918105201654?text=" + message;
-  return <main className="service-detail">
-    <header className="service-detail-nav"><Link href="/" className="service-detail-brand">YASEEN <i>STUDIO</i></Link><Link href="/services">ALL SERVICES ↗</Link></header>
+  return <main className="service-detail cinema-subpage">
+    <CinemaNavigation />
     <section className="service-detail-hero" style={{backgroundImage:"linear-gradient(90deg,rgba(13,14,13,.86),rgba(13,14,13,.35)),url(https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1800&q=85)"}}>
       <span>{service.group.toUpperCase()} · TORANAGALLU</span><h1>{service.title}</h1><p>{description}</p><a href={wa}>ENQUIRE ON WHATSAPP ↗</a>
     </section>

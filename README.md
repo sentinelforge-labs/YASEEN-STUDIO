@@ -9,7 +9,7 @@ A premium, responsive photography studio website for Yaseen Studio, Toranagallu,
 - Homepage film reel and Films page use a clearly labelled temporary third-party wedding-footage preview. Set `NEXT_PUBLIC_STUDIO_REEL_URL` to a direct MP4 URL to replace it with the studio's own video.
 - Service enquiries and package enquiries routed to WhatsApp **+91 81052 01654**.
 - Package enquiry section that requests a quote instead of inventing prices.
-- AI Photo Studio introduction page at /ai-photo-studio; actual image processing is not enabled yet.
+- AI Photo Studio at /ai-photo-studio with a photo upload and editing workbench powered by Cloudflare Workers AI (FLUX.2 Klein 4B).
 - Local SEO metadata for Toranagallu and Bellary.
 
 ## Run locally
@@ -26,12 +26,12 @@ A premium, responsive photography studio website for Yaseen Studio, Toranagallu,
 - Add verified pricing, opening hours, and public contact details.
 - Set up a production domain and update NEXT_PUBLIC_SITE_URL.
 - Configure Supabase Auth, database, and private storage before implementing the protected owner dashboard, editable gallery, and enquiry management.
-- Connect a server-side AI image editing provider before enabling uploads or generated images. Implement rate limits, file validation, consent, and automatic deletion of originals and outputs within 24 hours. Do not expose provider keys in client code.
+- Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` to Vercel as encrypted server-side environment variables before using the AI Photo Studio. Create a Cloudflare API token with Workers AI run permission. Never expose these credentials in client code. The endpoint validates file type and size, resizes source photos in the browser, requests inference without saving uploads, and returns the generated image without caching.
 - Add monitoring, backups, privacy notice, and terms before accepting customer uploads.
 
 ## Environment
 
-See .env.example. Never commit real API keys or service-role credentials.
+See .env.example. For AI editing, configure `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in Vercel. Cloudflare Workers AI Free includes 10,000 Neurons per day; usage beyond that requires a paid Workers plan and is not automatically enabled by this site. Never commit real API keys or service-role credentials.
 
 ## Deployment
 
