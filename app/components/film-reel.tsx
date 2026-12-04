@@ -18,6 +18,25 @@ export default function FilmReel() {
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 75, damping: 24, mass: .32 });
   const expansion = useMotionValue(0);
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothPointerX = useSpring(pointerX, { stiffness: 180, damping: 22, mass: .25 });
+  const smoothPointerY = useSpring(pointerY, { stiffness: 180, damping: 22, mass: .25 });
+  const cardRotateY = useTransform(smoothPointerX, [-1, 1], [-3.2, 3.2]);
+  const cardRotateX = useTransform(smoothPointerY, [-1, 1], [2.4, -2.4]);
+  const cardScale = useMotionValue(1);
+  const smoothCardScale = useSpring(cardScale, { stiffness: 180, damping: 18 });
+  const handleCardPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    pointerX.set(((event.clientX - bounds.left) / bounds.width - .5) * 2);
+    pointerY.set(((event.clientY - bounds.top) / bounds.height - .5) * 2);
+  };
+  const resetCardPointer = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+    cardScale.set(1);
+  };
   useEffect(() => {
     const update = (value: number) => expansion.set(Math.max(value, manualExpand ? 1 : 0));
     update(smoothProgress.get());
@@ -67,7 +86,7 @@ export default function FilmReel() {
       <div className="film-reel-top"><span>YASEEN STUDIO / VISUAL STORIES</span><span>PHOTOGRAPHY · FILM · MEMORY</span></div>
       <RibbonWorld progress={reduced ? undefined : expansion}/>
       <motion.div className="film-reel-giant-type" style={reduced ? undefined : { y: titleY, opacity: titleOpacity }}>PLAY REEL</motion.div>
-      <motion.div className="film-reel-card" style={reduced ? undefined : { width: cardWidth, height: cardHeight, left: cardLeft, transform: "translateY(-50%)", borderRadius: radius }}>
+      <motion.div className="film-reel-card" onPointerMove={handleCardPointerMove} onPointerEnter={() => cardScale.set(1.025)} onPointerLeave={resetCardPointer} style={reduced ? undefined : { width: cardWidth, height: cardHeight, left: cardLeft, y: "-50%", rotateX: cardRotateX, rotateY: cardRotateY, scale: smoothCardScale, borderRadius: radius }}>
         <video ref={videoRef} className="film-reel-video" src={reelUrl} poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85" muted={muted} loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}/>
         <div className="film-reel-shade"/>
         <div className="film-reel-overlay">
