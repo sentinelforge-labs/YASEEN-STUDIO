@@ -4,6 +4,7 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { ArrowDown, ArrowUpRight, Camera, Instagram, Menu, MessageCircle, MoveUpRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import ImmersiveHero from "./components/immersive-hero";
+import FilmReel from "./components/film-reel";
 
 const photos = [
   { src: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1100&q=85", title: "The wedding story", type: "WEDDINGS", shape: "tall" },
@@ -41,7 +42,7 @@ export default function Home() {
     return () => window.removeEventListener("pointermove", move);
   }, [cursorX, cursorY, reduceMotion]);
   const wa = "https://wa.me/918105201654?text=" + encodeURIComponent("Hello Yaseen Studio! I'd like to enquire about a photoshoot.");
-  const nav = [["Story", "#story"], ["Work", "#work"], ["Services", "#services"], ["Packages", "#pricing"], ["AI Studio", "/ai-photo-studio"], ["Contact", "#contact"]];
+  const nav = [["About", "/about"], ["Work", "#work"], ["Films", "/films"], ["Services", "/services"], ["AI Studio", "/ai-photo-studio"], ["Contact", "/contact"]];
   return (
     <main id="top" className="motion-site">\n      <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} />\n      {!reduceMotion && <motion.div className="studio-cursor" style={{ x: smoothCursorX, y: smoothCursorY }}><span /></motion.div>}
       <div className="topline"><span>TORANAGALLU · BELLARY</span><span>EST. WITH PASSION</span><span>PHOTOGRAPHY / FILM</span></div>
@@ -82,6 +83,8 @@ export default function Home() {
         <div className="photo-grid">{photos.map((photo, i) => <motion.article className={"photo-card " + photo.shape} key={photo.title} initial={reduceMotion ? false : { opacity: 0, y: 55, rotate: i % 2 ? 1.5 : -1.5 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .9, delay: i * .12, ease: [0.22, 1, 0.36, 1] }}><motion.div className="photo-frame" whileHover={reduceMotion ? undefined : { scale: 0.985 }} transition={{ duration: .45, ease: "easeOut" }}><img src={photo.src} alt={photo.title}/><span className="photo-arrow"><ArrowUpRight/></span><span className="photo-index">0{i + 1} / 04</span></motion.div><div className="photo-caption"><span>{photo.type}</span><h3>{photo.title}</h3></div></motion.article>)}</div>
         <p className="image-note">IMAGE PLACEHOLDERS · REPLACE WITH YASEEN STUDIO’S ORIGINAL PHOTOGRAPHY</p>
       </section>
+
+      <FilmReel />
 
       <section className="statement"><motion.div className="statement-inner" initial={reduceMotion ? false : { opacity: 0, y: 45 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .4 }} transition={{ duration: .9, ease: [0.22, 1, 0.36, 1] }}><span className="eyebrow">THE YASEEN STUDIO APPROACH</span><h2>Real people.<br/><em>Unforgettable</em> moments.</h2><p>Because the best photographs don’t feel posed. They feel like life.</p></motion.div><span className="statement-orbit">YS · YS · YS · YS · YS ·</span></section>
 
