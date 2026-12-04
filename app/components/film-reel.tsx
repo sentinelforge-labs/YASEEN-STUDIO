@@ -35,6 +35,10 @@ export default function FilmReel() {
     return `${compact + (height - compact) * value}px`;
   });
   const radius = useTransform(expansion, (value) => `${28 * (1 - value)}px`);
+  const cardLeft = useTransform(expansion, (value) => {
+    const width = typeof window === "undefined" ? 1440 : window.innerWidth;
+    return `${(width <= 812 ? 6 : 5) * (1 - value)}vw`;
+  });
   const titleY = useTransform(expansion, [0, 1], ["0%", "34%"]);
   const titleOpacity = useTransform(expansion, [0, .58, .9], [1, .7, 0]);
 
@@ -63,7 +67,7 @@ export default function FilmReel() {
       <div className="film-reel-top"><span>YASEEN STUDIO / VISUAL STORIES</span><span>PHOTOGRAPHY · FILM · MEMORY</span></div>
       <RibbonWorld progress={reduced ? undefined : expansion}/>
       <motion.div className="film-reel-giant-type" style={reduced ? undefined : { y: titleY, opacity: titleOpacity }}>PLAY REEL</motion.div>
-      <motion.div className="film-reel-card" style={reduced ? undefined : { width: cardWidth, height: cardHeight, left: useTransform(expansion, (value) => `${5 * (1 - value)}vw`), transform: useTransform(expansion, (value) => value > .98 ? "translateY(-50%)" : "translateY(-50%)"), borderRadius: radius }}>
+      <motion.div className="film-reel-card" style={reduced ? undefined : { width: cardWidth, height: cardHeight, left: cardLeft, transform: "translateY(-50%)", borderRadius: radius }}>
         <video ref={videoRef} className="film-reel-video" src={reelUrl} poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85" muted={muted} loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}/>
         <div className="film-reel-shade"/>
         <div className="film-reel-overlay">
