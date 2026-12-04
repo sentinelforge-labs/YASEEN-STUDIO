@@ -27,14 +27,14 @@ export default function ImmersiveCameraWorld() {
     const camera = new THREE.PerspectiveCamera(34, node.clientWidth / node.clientHeight, .1, 100);
     camera.position.set(0, 0, 11.8);
 
-    scene.add(new THREE.AmbientLight(0xc4d0dc, 1.35));
+    scene.add(new THREE.AmbientLight(0xd8c9ad, 1.35));
     const warm = new THREE.PointLight(0xf2d5a3, 145, 28);
     warm.position.set(4, 4, 6);
     scene.add(warm);
-    const cool = new THREE.PointLight(0x75b9e8, 125, 28);
+    const cool = new THREE.PointLight(0xd2ad70, 125, 28);
     cool.position.set(-4, -2, 4);
     scene.add(cool);
-    const rim = new THREE.PointLight(0x9c8bff, 85, 24);
+    const rim = new THREE.PointLight(0xe0bd7a, 85, 24);
     rim.position.set(1, 3, -3);
     scene.add(rim);
 
@@ -42,11 +42,11 @@ export default function ImmersiveCameraWorld() {
     assembly.position.set(.25, .05, 0);
     scene.add(assembly);
 
-    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x202a32, metalness: .82, roughness: .28 });
-    const edgeMat = new THREE.MeshStandardMaterial({ color: 0xb8c4cb, metalness: .9, roughness: .2 });
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x171613, metalness: .82, roughness: .28 });
+    const edgeMat = new THREE.MeshStandardMaterial({ color: 0xc8b58e, metalness: .9, roughness: .2 });
     const darkMat = new THREE.MeshStandardMaterial({ color: 0x080d12, metalness: .48, roughness: .34 });
-    const brassMat = new THREE.MeshStandardMaterial({ color: 0xc7a777, metalness: .88, roughness: .22 });
-    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x78b9d5, metalness: .24, roughness: .06, transmission: .72, thickness: .8, ior: 1.48, clearcoat: 1, transparent: true, opacity: .94 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd2ad70, metalness: .88, roughness: .22 });
+    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x9d8155, metalness: .24, roughness: .06, transmission: .72, thickness: .8, ior: 1.48, clearcoat: 1, transparent: true, opacity: .94 });
 
     const body = new THREE.Mesh(new THREE.BoxGeometry(3.65, 2.18, .82), bodyMat);
     body.position.set(0, 0, -.82);
@@ -73,7 +73,7 @@ export default function ImmersiveCameraWorld() {
     const rearScreen = new THREE.Mesh(new THREE.BoxGeometry(1.35, .86, .08), darkMat);
     rearScreen.position.set(-.12, -.02, -1.27);
     assembly.add(rearScreen);
-    const screenGlass = new THREE.Mesh(new THREE.PlaneGeometry(1.16, .68), new THREE.MeshBasicMaterial({ color: 0x416d82, transparent: true, opacity: .58 }));
+    const screenGlass = new THREE.Mesh(new THREE.PlaneGeometry(1.16, .68), new THREE.MeshBasicMaterial({ color: 0x927345, transparent: true, opacity: .58 }));
     screenGlass.position.set(-.12, -.02, -1.22);
     assembly.add(screenGlass);
 
@@ -129,7 +129,7 @@ export default function ImmersiveCameraWorld() {
     glassTwo.position.z = 1.28;
     lensRoot.add(glassTwo);
     opticalParts.push(glassTwo);
-    const frontGlass = new THREE.Mesh(new THREE.CircleGeometry(.47, 80), new THREE.MeshPhysicalMaterial({ color: 0x123b56, metalness: .2, roughness: .035, transmission: .8, thickness: 1.2, clearcoat: 1, transparent: true, opacity: .92 }));
+    const frontGlass = new THREE.Mesh(new THREE.CircleGeometry(.47, 80), new THREE.MeshPhysicalMaterial({ color: 0x3d2b16, metalness: .2, roughness: .035, transmission: .8, thickness: 1.2, clearcoat: 1, transparent: true, opacity: .92 }));
     frontGlass.position.z = 2.55;
     lensRoot.add(frontGlass);
     opticalParts.push(frontGlass);
@@ -143,7 +143,7 @@ export default function ImmersiveCameraWorld() {
       bladeShape.quadraticCurveTo(.32, -.38, .72, -.38);
       bladeShape.quadraticCurveTo(.57, -.04, .38, .22);
       bladeShape.quadraticCurveTo(.18, .18, .08, -.08);
-      const blade = new THREE.Mesh(new THREE.ShapeGeometry(bladeShape, 16), new THREE.MeshStandardMaterial({ color: i % 2 ? 0x9daeb7 : 0xc7a777, metalness: .86, roughness: .24, side: THREE.DoubleSide }));
+      const blade = new THREE.Mesh(new THREE.ShapeGeometry(bladeShape, 16), new THREE.MeshStandardMaterial({ color: i % 2 ? 0x9daeb7 : 0xd2ad70, metalness: .86, roughness: .24, side: THREE.DoubleSide }));
       blade.rotation.z = i / 8 * Math.PI * 2;
       blade.position.z = i * .004;
       iris.add(blade);
@@ -166,7 +166,7 @@ export default function ImmersiveCameraWorld() {
     assembly.add(orbit);
     for (let i = 0; i < 42; i++) {
       const a = i / 42 * Math.PI * 2;
-      const bead = new THREE.Mesh(new THREE.SphereGeometry(i % 5 === 0 ? .035 : .018, 12, 12), new THREE.MeshStandardMaterial({ color: i % 5 === 0 ? 0xe8d5ad : 0x85bad2, metalness: .7, roughness: .22, emissive: 0x102638, emissiveIntensity: .4 }));
+      const bead = new THREE.Mesh(new THREE.SphereGeometry(i % 5 === 0 ? .035 : .018, 12, 12), new THREE.MeshStandardMaterial({ color: i % 5 === 0 ? 0xf0d39a : 0xc7a777, metalness: .7, roughness: .22, emissive: 0x3a2810, emissiveIntensity: .4 }));
       bead.position.set(Math.cos(a) * 2.95, Math.sin(a) * 2.25, Math.sin(a * 2) * .35);
       orbit.add(bead);
     }
@@ -180,7 +180,7 @@ export default function ImmersiveCameraWorld() {
     }
     const particleGeometry = new THREE.BufferGeometry();
     particleGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    const particles = new THREE.Points(particleGeometry, new THREE.PointsMaterial({ color: 0xb5c9d5, size: .018, transparent: true, opacity: .62 }));
+    const particles = new THREE.Points(particleGeometry, new THREE.PointsMaterial({ color: 0xd8c09a, size: .018, transparent: true, opacity: .62 }));
     scene.add(particles);
 
     const pointer = { x: 0, y: 0 };
