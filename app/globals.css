@@ -300,3 +300,35 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 @media(max-width:800px){.scroll-gallery-section{height:420vh}.scroll-gallery-sticky{min-height:560px;padding:24px 6% 20px}.scroll-gallery-track{gap:7vw;padding:0 2vw}.scroll-gallery-intro,.scroll-gallery-outro{width:78vw}.scroll-gallery-intro h2,.scroll-gallery-outro h2{font-size:clamp(60px,12vw,88px)}.scroll-gallery-frame{width:76vw}.scroll-gallery-image{height:54vh;min-height:300px}}
 @media(max-width:560px){.scroll-gallery-section{height:448vh}.scroll-gallery-sticky{min-height:560px;padding:22px 6% 18px}.scroll-gallery-heading,.scroll-gallery-progress{font-size:7px}.scroll-gallery-heading p{max-width:48%;text-align:right;line-height:1.7}.scroll-gallery-track{gap:8vw;padding:0 1vw}.scroll-gallery-intro,.scroll-gallery-outro{width:82vw}.scroll-gallery-intro h2,.scroll-gallery-outro h2{font-size:68px}.scroll-gallery-frame{width:82vw}.scroll-gallery-image{height:50vh;min-height:280px}.scroll-gallery-caption h3{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.scroll-gallery-section{height:auto}.scroll-gallery-sticky{position:relative;height:auto;min-height:0;padding:65px 6%;overflow:visible}.scroll-gallery-track-window{overflow:visible}.scroll-gallery-track{transform:none!important;flex-wrap:wrap;width:100%;padding:35px 0;gap:35px}.scroll-gallery-intro,.scroll-gallery-outro,.scroll-gallery-frame{width:100%;max-width:none}.scroll-gallery-progress{display:none}}
+
+
+/* Immersive spatial camera scene — a lens/aperture environment, not a decorative sculpture */
+.cinema-hero{isolation:isolate;background:#10191e}
+.cinema-hero-photo{opacity:.26;filter:saturate(.55) contrast(1.08)}
+.cinema-hero-overlay{z-index:2;background:linear-gradient(90deg,rgba(9,14,17,.92) 0%,rgba(9,14,17,.77) 36%,rgba(9,14,17,.2) 100%),linear-gradient(0deg,rgba(8,12,14,.72),transparent 58%)}
+.cinema-3d-world{position:absolute;z-index:1;right:0;top:0;width:67%;height:100%;pointer-events:auto;opacity:.98;mask-image:linear-gradient(90deg,transparent 0%,#000 15%,#000 88%,transparent 100%)}
+.cinema-3d-world canvas{display:block;width:100%;height:100%}
+.cinema-3d-world.webgl-unavailable{display:none}
+.cinema-hero-copy{z-index:3;pointer-events:none}
+.cinema-hero-copy a,.cinema-hero-copy button{pointer-events:auto}
+.cinema-hero h1{text-shadow:0 5px 38px #0005}
+.cinema-menu{position:relative;z-index:52}
+.cinema-menu-overlay{position:fixed;inset:0;z-index:50;background:#171916;color:#eeeae0;display:flex;align-items:center;justify-content:flex-end;padding:100px 10% 70px;opacity:0;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .75s cubic-bezier(.76,0,.24,1),opacity .45s,visibility .45s}
+.cinema-menu-overlay.is-open{opacity:1;visibility:visible;clip-path:inset(0 0 0 0)}
+.cinema-menu-overlay-inner{width:min(720px,100%);display:flex;flex-direction:column}
+.cinema-menu-overlay-inner>.cinema-kicker{margin-bottom:28px}
+.cinema-menu-overlay-inner>a:not(.cinema-menu-talk){font:clamp(38px,6vw,76px)/1.08 'Playfair Display',serif;padding:8px 0;border-bottom:1px solid #4b4a43;display:flex;align-items:center;gap:20px;transition:padding .3s,color .3s}
+.cinema-menu-overlay-inner>a:not(.cinema-menu-talk):hover{padding-left:14px;color:#c7b18a}
+.cinema-menu-overlay-inner>a>span{font:9px 'DM Sans',sans-serif;letter-spacing:.15em;color:#c7b18a;width:30px}
+.cinema-menu-overlay-inner>a>svg{width:23px;height:23px;margin-left:auto;color:#c7b18a}
+.cinema-menu-talk{display:flex;align-items:center;gap:14px;align-self:flex-start;margin-top:35px;padding:15px 19px;background:#c7b18a;color:#171713;font-size:9px;letter-spacing:.15em}
+.cinema-menu-location{font-size:8px;letter-spacing:.18em;color:#aaa69b;margin-top:35px}
+@media(max-width:800px){
+ .cinema-3d-world{width:100%;height:58%;top:2%;opacity:.76;mask-image:linear-gradient(180deg,#000 0%,#000 58%,transparent 100%)}
+ .cinema-hero-overlay{background:linear-gradient(90deg,rgba(9,14,17,.76),rgba(9,14,17,.28)),linear-gradient(0deg,rgba(8,12,14,.84),transparent 80%)}
+ .cinema-hero-copy{top:28%}
+ .cinema-menu-overlay{padding:100px 7% 45px}
+ .cinema-menu-overlay-inner>a:not(.cinema-menu-talk){font-size:clamp(40px,10vw,62px)}
+}
+@media(max-width:560px){.cinema-3d-world{height:54%;top:1%;opacity:.7}.cinema-hero-copy{top:31%}.cinema-menu-overlay{padding:90px 7% 35px}}
+@media(prefers-reduced-motion:reduce){.cinema-3d-world{opacity:.45}.cinema-menu-overlay{clip-path:none;transition:opacity .01ms,visibility .01ms}}
