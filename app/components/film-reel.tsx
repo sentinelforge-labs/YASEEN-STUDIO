@@ -73,7 +73,7 @@ export default function FilmReel() {
         </div>
         <div className="film-reel-controls" aria-label="Film playback controls">
           <button type="button" onClick={togglePlayback} aria-label={playing ? "Pause reel" : reelUrl ? "Play reel" : "Expand reel preview"}>{playing ? <Pause size={16}/> : reelUrl ? <Play size={16}/> : <Maximize2 size={16}/>}<span>{playing ? "PAUSE" : "PLAY REEL"}</span></button>
-          <button type="button" onClick={toggleMute aria-label={muted ? "Unmute reel" : "Mute reel"}>{muted ? <VolumeX size={16}/> : <Volume2 size={16}/>}<span>{muted ? "MUTED" : "SOUND ON"}</span></button>
+          <button type="button" onClick={toggleMute} aria-label={muted ? "Unmute reel" : "Mute reel"}>{muted ? <VolumeX size={16}/> : <Volume2 size={16}/>}<span>{muted ? "MUTED" : "SOUND ON"}</span></button>
           <button type="button" onClick={toggleExpand} aria-label={manualExpand ? "Return to scroll size" : "Expand showreel"}>{manualExpand ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}<span>{manualExpand ? "CLOSE VIEW" : "EXPAND"}</span></button>
         </div>
         {isTemporaryReel && <span className="film-reel-setup-note">TEMPORARY DEMO VIDEO · REPLACE WITH YASEEN STUDIO MP4</span>}
