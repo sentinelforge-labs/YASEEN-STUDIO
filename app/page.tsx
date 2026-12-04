@@ -14,7 +14,7 @@ const stories = [
   { no: "04", name: "The beauty of becoming", kind: "PORTRAITS", src: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=90", shape: "story-tall" },
 ];
 const nav = [["Studio", "/about"], ["Stories", "/stories"], ["Films", "/films"], ["Services", "/services"], ["AI Studio", "/ai-photo-studio"]];
-const services = [["01", "Weddings & bridal", "The emotion, rituals and in-between moments of your day."], ["02", "Portraits & people", "Personal portraits with presence, character and feeling."], ["03", "Celebrations", "The atmosphere and details that make a gathering yours."], ["04", "Creative stories", "A visual direction shaped around your idea."]];
+const services = [["01", "Bridal photography", "Thoughtful portraits and meaningful bridal moments."], ["02", "Wedding shoots", "The ceremonies, people and details of your wedding day."], ["03", "Newborn shoots", "Gentle photography for a new beginning."]];
 
 function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   const reduced = useReducedMotion();
