@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import RibbonWorld from "./ribbon-world";
 
@@ -16,7 +16,12 @@ export default function FilmReel() {
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 75, damping: 24, mass: .32 });
-  const expansion = useTransform(smoothProgress, (value) => Math.max(value, manualExpand ? 1 : 0));
+  const expansion = useMotionValue(0);
+  useEffect(() => {
+    const update = (value: number) => expansion.set(Math.max(value, manualExpand ? 1 : 0));
+    update(smoothProgress.get());
+    return smoothProgress.on("change", update);
+  }, [smoothProgress, expansion, manualExpand]);
   const cardWidth = useTransform(expansion, (value) => {
     const width = typeof window === "undefined" ? 1000 : window.innerWidth;
     return `${Math.min(width * .76, 1040) + (width - Math.min(width * .76, 1040)) * value}px`;
