@@ -87,7 +87,7 @@ export default function Home() {
 
       <section className="services section-pad" id="services">
         <div className="section-kicker"><span>03 / WHAT WE DO</span><span>MADE WITH INTENTION</span></div>
-        <div className="services-layout"><h2>Let’s make<br/><em>something</em><br/>beautiful.</h2><div className="service-list">{services.map(([n, title, desc]) => <div className="service-row" key={n}><span className="service-number">{n}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight className="service-arrow"/></div>)}</div></div>
+        <div className="services-layout"><h2>Let’s make<br/><em>something</em><br/>beautiful.</h2><div className="service-list">{services.map(([n, title, desc]) => <a className="service-row" key={n} href={n === "01" ? "/services/bridal-photography" : n === "02" ? "/services/wedding-shoot" : n === "03" ? "/services/newborn-shoot" : "https://wa.me/918105201654?text=Hello%20Yaseen%20Studio%2C%20I%20have%20a%20custom%20photography%20enquiry."}><span className="service-number">{n}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight className="service-arrow"/></a>)}</div></div>
       </section>
 
 
@@ -102,7 +102,26 @@ export default function Home() {
         <p className="image-note">PACKAGES AND QUOTES ARE CONFIRMED DIRECTLY WITH THE STUDIO.</p>
       </section>
 
-      <section className="contact" id="contact"><div className="contact-bg"/><div className="contact-content"><span className="eyebrow light">05 / YOUR STORY STARTS HERE</span><h2>Have a moment<br/>in mind? <em>Let’s frame it.</em></h2><p>Tell us what you’re dreaming of. We’d love to hear from you.</p><a href={wa} target="_blank" rel="noreferrer" className="contact-button"><MessageCircle size={18}/> CHAT WITH US ON WHATSAPP <ArrowUpRight size={17}/></a><div className="contact-meta"><span>TORANAGALLU, BELLARY</span><span>AVAILABLE FOR BOOKINGS</span></div></div></section>
+
+      <section className="business-facts section-pad" id="visit">
+        <div className="section-kicker"><span>VISIT THE STUDIO</span><span>TORANAGALLU · BELLARY</span></div>
+        <div className="facts-grid">
+          <div><span className="eyebrow">JUSTDIAL LISTING</span><h2>5.0 <span className="star">★</span></h2><p>17 ratings shown on the business listing.</p></div>
+          <div><span className="eyebrow">OPEN EVERY DAY</span><h3>Monday – Sunday</h3><p className="hours-large">9:00 am – 9:00 pm</p><p>For event bookings and outdoor shoots, please enquire in advance.</p></div>
+          <div><span className="eyebrow">FIND US</span><h3>Yaseen Studio</h3><p>Toranagallu, Bellary, Karnataka, India</p><a className="text-link" href="https://www.justdial.com/Bellary/Yaseen-Studio-Toranagallu/9999P8392-8392-230910163722-W1F3_BZDET" target="_blank" rel="noreferrer">VIEW BUSINESS LISTING <ArrowUpRight size={16}/></a></div>
+        </div>
+      </section>
+      <section className="faq-section section-pad" id="faq">
+        <div className="section-kicker"><span>GOOD TO KNOW</span><span>FREQUENTLY ASKED QUESTIONS</span></div>
+        <div className="faq-layout"><h2>Before you<br/><em>step into frame.</em></h2><div className="faq-list">
+          <details><summary>When can I visit Yaseen Studio?</summary><p>The listed business hours are Monday to Sunday, 9:00 am to 9:00 pm. Please message before travelling to confirm availability.</p></details>
+          <details><summary>Can you retouch or Photoshop my pictures?</summary><p>Share your photo and explain the edits you need. The studio can confirm what is possible and any applicable charges before work begins.</p></details>
+          <details><summary>Can I receive my final pictures digitally?</summary><p>Digital delivery options can vary by project. Please confirm the available format and delivery method when you enquire.</p></details>
+          <details><summary>Can the photography team travel to my event venue?</summary><p>Venue and outdoor coverage may be possible depending on the date, location and requirements. Contact the studio to confirm availability.</p></details>
+          <details><summary>How do I enquire or book?</summary><p>Use the WhatsApp booking link on this website. Share your event date, location and the type of photography you need.</p></details>
+        </div></div>
+      </section>
+\n      <section className="contact" id="contact"><div className="contact-bg"/><div className="contact-content"><span className="eyebrow light">05 / YOUR STORY STARTS HERE</span><h2>Have a moment<br/>in mind? <em>Let’s frame it.</em></h2><p>Tell us what you’re dreaming of. We’d love to hear from you.</p><a href={wa} target="_blank" rel="noreferrer" className="contact-button"><MessageCircle size={18}/> CHAT WITH US ON WHATSAPP <ArrowUpRight size={17}/></a><div className="contact-meta"><span>TORANAGALLU, BELLARY</span><span>AVAILABLE FOR BOOKINGS</span></div></div></section>
       <footer className="footer" ><a className="brand footer-brand" href="#"><span className="brand-mark">Y.</span><span>YASEEN <i>STUDIO</i></span></a><span>MADE TO REMEMBER. MADE IN TORANAGALLU.</span><a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({top:0,behavior:"smooth"}); }}>BACK TO TOP ↑</a><span className="copyright">© {new Date().getFullYear()} YASEEN STUDIO</span></footer>
       <a className="floating-wa" href={wa} target="_blank" rel="noreferrer" aria-label="Book on WhatsApp"><MessageCircle size={21}/></a>
     </main>
