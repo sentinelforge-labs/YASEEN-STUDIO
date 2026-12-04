@@ -4,7 +4,7 @@ import { ArrowLeft, Sparkles, ShieldCheck, Clock3 } from "lucide-react";
 export const metadata = { title: "AI Photo Studio", description: "AI-powered photo enhancement from Yaseen Studio. Launch details coming soon." };
 
 export default function AIPhotoStudioPage() {
-  return <main className="min-h-screen bg-[#eae8e1] text-[#171713] px-6 py-8 md:px-12 md:py-12">
+  return <main className="min-h-screen bg-[#eae8e1] text-[#171713] px-6 py-8 md:px-12 md:py-12 cinema-ai-page">
     <header className="mx-auto flex max-w-5xl items-center justify-between"><Link href="/" className="text-xs tracking-[.18em] font-semibold">YASEEN <span className="font-normal text-[#9b825b]">STUDIO</span></Link><Link href="/" className="flex items-center gap-2 text-xs tracking-widest"><ArrowLeft size={15}/> BACK HOME</Link></header>
     <section className="mx-auto max-w-5xl py-24 md:py-36">
       <p className="text-[10px] tracking-[.25em] text-[#9b825b]">A NEW WAY TO CREATE</p>
