@@ -87,7 +87,7 @@ export default function Home() {
 
       <section className="services section-pad" id="services">
         <div className="section-kicker"><span>03 / WHAT WE DO</span><span>MADE WITH INTENTION</span></div>
-        <div className="services-layout"><h2>Let’s make<br/><em>something</em><br/>beautiful.</h2><div className="service-list">{services.map(([n, title, desc]) => <a className="service-row" key={n} href={n === "01" ? "/services/bridal-photography" : n === "02" ? "/services/wedding-shoot" : n === "03" ? "/services/newborn-shoot" : "https://wa.me/918105201654?text=Hello%20Yaseen%20Studio%2C%20I%20have%20a%20custom%20photography%20enquiry."}><span className="service-number">{n}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight className="service-arrow"/></a>)}</div></div>
+        <div className="services-layout"><h2>Let’s make<br/><em>something</em><br/>beautiful.</h2><div className="service-list">{services.map(([n, title, desc]) => <a className="service-row" key={n} href="/services"><span className="service-number">{n}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight className="service-arrow"/></a>)}</div></div>
       </section>
 
 
