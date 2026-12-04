@@ -35,6 +35,8 @@ export default function FilmReel() {
   });
   const radius = useTransform(expansion, (value) => `${28 * (1 - value)}px`);
   const titleY = useTransform(expansion, [0, 1], ["0%", "34%"]);
+  const headingOpacity = useTransform(expansion, [0, .38, .72], [1, .82, 0]);
+  const headingY = useTransform(expansion, [0, 1], ["0%", "-18%"]);
   const titleOpacity = useTransform(expansion, [0, .58, .9], [1, .7, 0]);
 
   const togglePlayback = async () => {
@@ -59,8 +61,12 @@ export default function FilmReel() {
 
   return <section ref={sectionRef} className="film-reel-section" id="film" aria-label="Yaseen Studio showreel">
     <div className="film-reel-sticky">
-      <div className="film-reel-top"><span>03 / MOTION & MEMORY</span><span>THE STUDIO FILM</span></div>
+      <div className="film-reel-top"><span>YASEEN STUDIO / VISUAL STORIES</span><span>PHOTOGRAPHY · FILM · MEMORY</span></div>
       <RibbonWorld progress={reduced ? undefined : expansion}/>
+      <motion.div className="film-reel-heading" style={reduced ? undefined : { y: headingY, opacity: headingOpacity }} aria-label="The Art of Noticing">
+        <span>THE ART</span>
+        <span>OF <em>NOTICING.</em></span>
+      </motion.div>
       <motion.div className="film-reel-giant-type" style={reduced ? undefined : { y: titleY, opacity: titleOpacity }}>PLAY REEL</motion.div>
       <motion.div className="film-reel-card" style={reduced ? undefined : { width: cardWidth, height: cardHeight, borderRadius: radius }}>
         <video ref={videoRef} className="film-reel-video" src={reelUrl} poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85" muted={muted} loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}/>
