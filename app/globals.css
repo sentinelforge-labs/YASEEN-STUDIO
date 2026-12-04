@@ -343,3 +343,36 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .film-reel-controls button:hover{background:rgba(182,154,101,.86);border-color:#c7b18a;color:#171713}
 .film-reel-controls button svg{width:15px;height:15px}
 @media(max-width:560px){.film-reel-controls{left:6%;right:6%;bottom:5%}.film-reel-controls button{padding:11px 12px;font-size:7px;gap:7px}}
+
+
+/* Shared navigation, transitions and scroll language across every route */
+.cinema-global-progress{position:fixed;z-index:120;top:0;left:0;right:0;height:2px;background:#c7b18a;transform-origin:left;pointer-events:none}
+.cinema-global-nav{position:relative;z-index:80;height:82px;padding:0 5.2%;display:flex;align-items:center;justify-content:space-between;background:#e8e5dc;color:#171713;border-bottom:1px solid #cbc6ba}
+.cinema-global-brand{font-size:12px;font-weight:700;letter-spacing:.16em}
+.cinema-global-brand i{font-style:normal;font-weight:400;color:#9b825b}
+.cinema-global-links{display:flex;align-items:center;gap:32px}
+.cinema-global-links a,.cinema-global-cta{font-size:9px;letter-spacing:.15em}
+.cinema-global-links a{color:#6f6b62;transition:color .25s}
+.cinema-global-links a:hover{color:#9b825b}
+.cinema-global-cta{display:flex;align-items:center;gap:10px;border-bottom:1px solid #b69a65;padding:0 0 8px}
+.cinema-global-menu-button{display:none;border:0;background:transparent;color:inherit;padding:8px;cursor:pointer}
+.cinema-global-overlay{position:fixed;inset:0;z-index:90;background:#171916;color:#eeeae0;display:flex;align-items:center;justify-content:flex-end;padding:100px 10% 70px;opacity:0;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .72s cubic-bezier(.76,0,.24,1),opacity .4s,visibility .4s}
+.cinema-global-overlay.is-open{opacity:1;visibility:visible;clip-path:inset(0 0 0 0)}
+.cinema-global-overlay-inner{width:min(700px,100%);display:flex;flex-direction:column}
+.cinema-global-overlay-inner>span:first-child{font-size:8px;letter-spacing:.2em;color:#c7b18a;margin-bottom:25px}
+.cinema-global-overlay-inner>a:not(.cinema-global-whatsapp){font:clamp(36px,5.6vw,70px)/1.08 'Playfair Display',serif;padding:8px 0;border-bottom:1px solid #494840;display:flex;align-items:center;gap:20px;transition:padding .3s,color .3s}
+.cinema-global-overlay-inner>a:not(.cinema-global-whatsapp):hover{padding-left:12px;color:#c7b18a}
+.cinema-global-overlay-inner>a small{font:8px 'DM Sans',sans-serif;letter-spacing:.15em;color:#c7b18a;width:28px}
+.cinema-global-overlay-inner>a svg{margin-left:auto;color:#c7b18a;width:21px}
+.cinema-global-whatsapp{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;margin-top:28px;padding:15px 18px;background:#c7b18a;color:#171713;font-size:8px;letter-spacing:.16em}
+.cinema-global-location{font-size:8px;letter-spacing:.18em;color:#aaa69b;margin-top:27px}
+.cinema-subpage>.cinema-global-nav,.service-detail>.cinema-global-nav{background:#e8e5dc}
+.cinema-subpage .editorial-hero h1,.cinema-subpage .editorial-hero>span,.cinema-subpage .editorial-hero>p,.cinema-subpage .editorial-hero>a{animation:cinemaTextArrive 1s cubic-bezier(.2,.75,.25,1) both}
+.cinema-subpage .editorial-hero h1{animation-delay:.12s}
+.cinema-subpage .editorial-hero>p{animation-delay:.24s}
+.cinema-subpage .editorial-hero>a{animation-delay:.34s}
+.cinema-subpage .editorial-copy,.cinema-subpage .contact-details,.cinema-subpage .service-catalogue{scroll-margin-top:30px}
+@keyframes cinemaTextArrive{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.cinema-global-links{gap:18px}.cinema-global-links a{font-size:8px}}
+@media(max-width:760px){.cinema-global-nav{height:72px;padding:0 6%}.cinema-global-links,.cinema-global-cta{display:none}.cinema-global-menu-button{display:block}.cinema-global-overlay{padding:90px 7% 40px}.cinema-global-overlay-inner>a:not(.cinema-global-whatsapp){font-size:clamp(38px,9vw,60px)}}
+@media(prefers-reduced-motion:reduce){.cinema-global-overlay{clip-path:none;transition:opacity .01ms,visibility .01ms}.cinema-subpage .editorial-hero h1,.cinema-subpage .editorial-hero>span,.cinema-subpage .editorial-hero>p,.cinema-subpage .editorial-hero>a{animation:none}}
