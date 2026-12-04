@@ -572,3 +572,24 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
  .film-reel-scroll-cue i{animation:none}
  .film-reel-giant-type{transform:translateX(-50%)}
 }
+
+
+/* Oversized editorial headline for the showreel */
+.film-reel-heading{
+  position:absolute;z-index:2;left:8%;right:8%;top:13%;
+  display:flex;flex-direction:column;align-items:flex-start;
+  color:#f2f2ed;font:600 clamp(58px,8.2vw,124px)/.78 'DM Sans',sans-serif;
+  letter-spacing:-.095em;text-transform:uppercase;pointer-events:none;
+  text-shadow:0 8px 45px rgba(0,0,0,.18);user-select:none;
+}
+.film-reel-heading>span:first-child{padding-left:.04em}
+.film-reel-heading>span:nth-child(2){padding-left:8.5vw;white-space:nowrap}
+.film-reel-heading em{font-style:normal;color:#91adff;font-weight:700;letter-spacing:-.105em}
+@media(max-width:760px){
+  .film-reel-heading{top:14%;left:6%;right:6%;font-size:clamp(48px,11.8vw,86px);line-height:.84}
+  .film-reel-heading>span:nth-child(2){padding-left:5vw}
+}
+@media(max-width:420px){
+  .film-reel-heading{top:15%;font-size:11.4vw;letter-spacing:-.09em}
+}
+@media(prefers-reduced-motion:reduce){.film-reel-heading{transform:none}}
