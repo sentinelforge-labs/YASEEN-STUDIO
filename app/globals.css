@@ -332,3 +332,14 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 }
 @media(max-width:560px){.cinema-3d-world{height:54%;top:1%;opacity:.7}.cinema-hero-copy{top:31%}.cinema-menu-overlay{padding:90px 7% 35px}}
 @media(prefers-reduced-motion:reduce){.cinema-3d-world{opacity:.45}.cinema-menu-overlay{clip-path:none;transition:opacity .01ms,visibility .01ms}}
+
+
+/* Audio-visual controls for the showreel */
+.cinema-site .film-reel-stage{isolation:isolate}
+.cinema-site .film-reel-overlay{z-index:2;pointer-events:none}
+.cinema-site .film-reel-overlay a{pointer-events:auto}
+.film-reel-controls{position:absolute;z-index:5;left:4%;right:4%;bottom:4%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.film-reel-controls button{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.6);background:rgba(15,16,15,.42);backdrop-filter:blur(12px);color:#fff;padding:13px 16px;font-size:8px;letter-spacing:.15em;cursor:pointer;transition:background .25s,border-color .25s}
+.film-reel-controls button:hover{background:rgba(182,154,101,.86);border-color:#c7b18a;color:#171713}
+.film-reel-controls button svg{width:15px;height:15px}
+@media(max-width:560px){.film-reel-controls{left:6%;right:6%;bottom:5%}.film-reel-controls button{padding:11px 12px;font-size:7px;gap:7px}}
