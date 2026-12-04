@@ -15,7 +15,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 }
 export default function ServicePage({params}: Props) {
   const service = allServices.find((item) => item.slug === params.slug);
-  if (!service) return <main className="service-detail"><h1>Service not found</h1><Link href="/services">View all services</Link></main>;
+  if (!service) return <main className="service-detail cinema-subpage"><h1>Service not found</h1><Link href="/services">View all services</Link></main>;
   const description = descriptions[service.slug] || "Tell us what you have in mind for " + service.title.toLowerCase() + ". We’ll discuss the requirements and confirm whether this service is available, along with the suitable options, timing and quote.";
   const message = encodeURIComponent("Hello Yaseen Studio! I would like to enquire about " + service.title + ". Please let me know if this service is available and share the details. My name is: ____; My phone number: ____; Preferred date: ____.");
   const wa = "https://wa.me/918105201654?text=" + message;
