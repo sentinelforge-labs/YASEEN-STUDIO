@@ -81,7 +81,7 @@ export default function Home() {
         <div className="section-kicker"><span>02 / SELECTED STORIES</span><span>MADE TO BE REMEMBERED</span></div>
         <div className="work-heading"><h2>The art of<br/><em>being remembered.</em></h2><p>Every frame has a feeling.<br/>Here are a few of ours.</p></div>
         <div className="photo-grid">{photos.map((photo, i) => <motion.article className={"photo-card " + photo.shape} key={photo.title} initial={reduceMotion ? false : { opacity: 0, y: 55, rotate: i % 2 ? 1.5 : -1.5 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .9, delay: i * .12, ease: [0.22, 1, 0.36, 1] }}><motion.div className="photo-frame" whileHover={reduceMotion ? undefined : { scale: 0.985 }} transition={{ duration: .45, ease: "easeOut" }}><img src={photo.src} alt={photo.title}/><span className="photo-arrow"><ArrowUpRight/></span><span className="photo-index">0{i + 1} / 04</span></motion.div><div className="photo-caption"><span>{photo.type}</span><h3>{photo.title}</h3></div></motion.article>)}</div>
-        <p className="image-note">IMAGE PLACEHOLDERS · REPLACE WITH YASEEN STUDIO’S ORIGINAL PHOTOGRAPHY</p>
+        <p className="image-note">TEMPORARY STOCK PHOTOGRAPHY · REPLACE WITH ORIGINAL STUDIO WORK ANYTIME</p>
       </section>
 
       <FilmReel />
