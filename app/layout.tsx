@@ -7,7 +7,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://yaseen-studio.verce
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Yaseen Studio | Photography in Toranagallu, Bellary", template: "%s | Yaseen Studio" },
-  description: "Yaseen Studio creates heartfelt wedding photography, portraits, event coverage and creative shoots in Toranagallu, Bellary, Karnataka. Enquire on WhatsApp.",
+  description: "Yaseen Studio welcomes enquiries for bridal photography, wedding shoots and newborn photography in Toranagallu, Bellary, Karnataka. Contact the studio on WhatsApp.",
   keywords: ["Yaseen Studio", "photography in Toranagallu", "photo studio Bellary", "wedding photographer Bellary", "bridal photography", "newborn photography"],
   alternates: { canonical: "/" },
   openGraph: {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "Yaseen Studio",
     title: "Yaseen Studio | Stories in Every Frame",
-    description: "Photography, portraits and celebrations in Toranagallu, Bellary.",
+    description: "Bridal, wedding and newborn photography enquiries in Toranagallu, Bellary.",
   },
   twitter: { card: "summary_large_image", title: "Yaseen Studio", description: "Photography and visual stories in Toranagallu, Bellary." },
   robots: { index: true, follow: true },
