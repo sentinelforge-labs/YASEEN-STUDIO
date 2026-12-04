@@ -1,9 +1,8 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Camera, Instagram, Menu, MessageCircle, MoveUpRight, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import ImmersiveHero from "./components/immersive-hero";
+import { useState } from "react";
 import FilmReel from "./components/film-reel";
 
 const photos = [
@@ -23,28 +22,10 @@ const services = [
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const reduceMotion = useReducedMotion();
-  const heroRef = useRef<HTMLElement | null>(null);
-  const cursorX = useMotionValue(-100);
-  const cursorY = useMotionValue(-100);
-  const smoothCursorX = useSpring(cursorX, { stiffness: 500, damping: 38, mass: 0.35 });
-  const smoothCursorY = useSpring(cursorY, { stiffness: 500, damping: 38, mass: 0.35 });
-  const { scrollYProgress } = useScroll();
-  const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroImageY = useTransform(heroProgress, [0, 1], [0, 145]);
-  const heroImageScale = useTransform(heroProgress, [0, 1], [1.02, 1.14]);
-  useEffect(() => {
-    if (reduceMotion || window.matchMedia("(pointer: coarse)").matches) return;
-    const move = (event: PointerEvent) => {
-      cursorX.set(event.clientX);
-      cursorY.set(event.clientY);
-    };
-    window.addEventListener("pointermove", move);
-    return () => window.removeEventListener("pointermove", move);
-  }, [cursorX, cursorY, reduceMotion]);
   const wa = "https://wa.me/918105201654?text=" + encodeURIComponent("Hello Yaseen Studio! I'd like to enquire about a photoshoot.");
   const nav = [["About", "/about"], ["Work", "#work"], ["Films", "/films"], ["Services", "/services"], ["AI Studio", "/ai-photo-studio"], ["Contact", "/contact"]];
   return (
-    <main id="top" className="motion-site">\n      <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} />\n      {!reduceMotion && <motion.div className="studio-cursor" style={{ x: smoothCursorX, y: smoothCursorY }}><span /></motion.div>}
+    <main id="top" className="motion-site">
       <div className="topline"><span>TORANAGALLU · BELLARY</span><span>EST. WITH PASSION</span><span>PHOTOGRAPHY / FILM</span></div>
       <header className="nav-wrap">
         <a className="brand" href="#"><span className="brand-mark">Y.</span><span>YASEEN <i>STUDIO</i></span></a>
@@ -53,10 +34,9 @@ export default function Home() {
         <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
       </header>
 
-      <section className="hero" ref={heroRef}>
-        <motion.div className="hero-image" style={reduceMotion ? undefined : { y: heroImageY, scale: heroImageScale }} />
+      <section className="hero">
+        <div className="hero-image" />
         <div className="hero-shade" />
-        <ImmersiveHero />
         <div className="hero-content">
           <motion.p className="eyebrow light" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}>TORANAGALLU · BELLARY · INDIA</motion.p>
           <motion.h1 initial={{ opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .12 }}>Moments<br/><em>made</em> eternal.</motion.h1>
@@ -69,13 +49,13 @@ export default function Home() {
         <div className="hero-vertical">YASEEN STUDIO · VISUAL STORYTELLING</div>
       </section>
 
-      <div className="motion-marquee" aria-hidden="true"><div className="motion-marquee-track"><span>HONEST STORIES</span><b>✳</b><span>TIMELESS FRAMES</span><b>✳</b><span>REAL EMOTION</span><b>✳</b><span>HONEST STORIES</span><b>✳</b><span>TIMELESS FRAMES</span><b>✳</b></div></div>\n      <section className="intro section-pad" id="story">
+      <motion.section className="intro section-pad" id="story" initial={reduceMotion ? false : { opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}>
         <div className="section-kicker"><span>01 / THE STUDIO</span><span>MORE THAN A PICTURE</span></div>
         <div className="intro-grid">
           <h2>A moment is<br/>temporary.<br/><em>A photograph isn’t.</em></h2>
           <div className="intro-copy"><p className="lead">Some moments deserve more than a memory. They deserve to be seen, felt, and lived again.</p><p>At Yaseen Studio, we bring an eye for detail and a love for honest storytelling to every frame. From once-in-a-lifetime celebrations to the everyday magic of a portrait, we make photographs that stay with you.</p><a className="text-link" href="#contact">GET TO KNOW US <MoveUpRight size={16}/></a></div>
         </div>
-      </section>
+      </motion.section>
 
       <section className="work section-pad" id="work">
         <div className="section-kicker"><span>02 / SELECTED STORIES</span><span>MADE TO BE REMEMBERED</span></div>
@@ -88,13 +68,13 @@ export default function Home() {
 
       <section className="statement"><motion.div className="statement-inner" initial={reduceMotion ? false : { opacity: 0, y: 45 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .4 }} transition={{ duration: .9, ease: [0.22, 1, 0.36, 1] }}><span className="eyebrow">THE YASEEN STUDIO APPROACH</span><h2>Real people.<br/><em>Unforgettable</em> moments.</h2><p>Because the best photographs don’t feel posed. They feel like life.</p></motion.div><span className="statement-orbit">YS · YS · YS · YS · YS ·</span></section>
 
-      <section className="services section-pad" id="services">
+      <motion.section className="services section-pad" id="services" initial={reduceMotion ? false : { opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}>
         <div className="section-kicker"><span>03 / WHAT WE DO</span><span>MADE WITH INTENTION</span></div>
         <div className="services-layout"><h2>Let’s make<br/><em>something</em><br/>beautiful.</h2><div className="service-list">{services.map(([n, title, desc]) => <a className="service-row" key={n} href="/services"><span className="service-number">{n}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight className="service-arrow"/></a>)}</div></div>
-      </section>
+      </motion.section>
 
 
-      <section className="pricing section-pad" id="pricing">
+      <motion.section className="pricing section-pad" id="pricing" initial={reduceMotion ? false : { opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}>
         <div className="section-kicker"><span>04 / BOOK YOUR SESSION</span><span>MADE AROUND YOUR MOMENT</span></div>
         <div className="work-heading"><h2>The right frame<br/><em>starts with a chat.</em></h2><p>Every celebration and creative brief is different. Tell us what you have in mind and we’ll help shape the right session.</p></div>
         <div className="pricing-grid">
@@ -103,7 +83,7 @@ export default function Home() {
           <article className="pricing-card"><span>03 / CREATE</span><h3>Creative & Custom</h3><p>Concept-led shoots and custom photography for your ideas and occasions.</p><a className="text-link" href={wa} target="_blank" rel="noreferrer">PLAN A CUSTOM SHOOT <ArrowUpRight size={16}/></a></article>
         </div>
         <p className="image-note">PACKAGES AND QUOTES ARE CONFIRMED DIRECTLY WITH THE STUDIO.</p>
-      </section>
+      </motion.section>
 
 
       <section className="business-facts section-pad" id="visit">
