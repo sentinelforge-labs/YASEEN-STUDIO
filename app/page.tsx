@@ -56,7 +56,7 @@ export default function Home() {
   const heroOpacity = useTransform(scrollYProgress, [0, .9], [1, .25]);
   const reduced = useReducedMotion();
   return <main className="cinema-site" id="top">
-    <div className="cinema-topline"><span>TORANAGALLU · BELLARY · INDIA</span><span>PHOTOGRAPHY / FILM / FEELING</span><span>EST. IN THE MOMENT</span></div>
+    <div className="cinema-topline"><span>PHOTOGRAPHY / FILM / FEELING</span><span>EST. IN THE MOMENT</span></div>
     <header className="cinema-nav">
       <a className="cinema-brand" href="#top"><span className="cinema-monogram">Y.</span><span>YASEEN <i>STUDIO</i></span></a>
       <nav className="cinema-links">{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
